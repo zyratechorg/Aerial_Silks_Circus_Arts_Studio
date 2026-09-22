@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Season Premiere Coming Soon — VERTEX AERIAL ARTS</title>
+  <meta name="description" content="A new season of aerial performances and masterclasses is launching soon at Vertex Aerial Arts.">
+    <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body class="d-flex flex-column min-vh-100 justify-content-between position-relative overflow-hidden">
+
+  <!-- Background Image with Overlay -->
+  <div class="position-absolute top-0 start-0 w-100 h-100 z-n1">
+    <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Aerial silks background" class="w-100 h-100 object-fit-cover opacity-25">
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background: radial-gradient(circle, rgba(10,13,19,0.7) 0%, rgba(10,13,19,0.95) 100%);"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="py-3 border-bottom border-secondary border-opacity-10">
+    <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+      <a class="navbar-brand navbar-brand-custom" href="index.html">
+        <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-triangle-half"></i></div>
+        <div><span class="brand-title fs-6">VERTEX</span><span class="brand-subtitle" style="font-size: 0.55rem;">AERIAL ARTS</span></div>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+        <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
+        <a href="index.html" class="btn btn-vertex-outline btn-vertex-sm">Return Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Coming Soon Content -->
+  <main class="py-5 my-auto text-center position-relative z-1">
+    <div class="container">
+      <div class="eyebrow eyebrow-center mb-3">Next Season Arrival</div>
+      <h1 class="display-3 fw-bold mb-3">Something Extraordinary is Ascending</h1>
+      <p class="lead text-secondary-themed mb-4 mx-auto" style="max-width: 600px;">
+        We are preparing our premier winter season showcase and intensive aerial creation residency. Countdown to opening night:
+      </p>
+
+      <!-- Live JS Countdown Box -->
+      <div class="countdown-box" id="vertexCountdown">
+        <div class="countdown-unit">
+          <div class="countdown-val" id="cdDays">45</div>
+          <div class="countdown-lbl">Days</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-val" id="cdHours">14</div>
+          <div class="countdown-lbl">Hours</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-val" id="cdMinutes">32</div>
+          <div class="countdown-lbl">Minutes</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-val" id="cdSeconds">18</div>
+          <div class="countdown-lbl">Seconds</div>
+        </div>
+      </div>
+
+      <!-- Newsletter Notification Form -->
+      <div class="mx-auto" style="max-width: 480px;">
+        <p class="small text-secondary-themed mb-3">Be the first to secure advance gala tickets and open stage enrollment:</p>
+        <form class="vertex-newsletter-form">
+          <div class="input-group">
+            <input type="email" class="form-control form-control-vertex" placeholder="Enter your email address..." required>
+            <button class="btn btn-vertex-primary" type="submit">Notify Me</button>
+          </div>
+        </form>
+        <div class="newsletter-status mt-2 d-none"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-3 border-top border-secondary border-opacity-10 text-center small text-muted-themed position-relative z-1">
+    <div class="container">
+      &copy; 2026 Vertex Aerial Arts. Circus & Aerial Performance Studio.
+    </div>
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

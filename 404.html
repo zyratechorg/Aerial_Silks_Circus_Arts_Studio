@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Looks Like You've Left the Ground | VERTEX AERIAL ARTS</title>
+  <meta name="description" content="Page not found. You have drifted into uncharted airspace at Vertex Aerial Arts.">
+    <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body class="d-flex flex-column min-vh-100 justify-content-between">
+
+  <!-- Minimal Header -->
+  <header class="py-3 border-bottom border-secondary border-opacity-10 bg-body">
+    <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+      <a class="navbar-brand navbar-brand-custom" href="index.html">
+        <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-triangle-half"></i></div>
+        <div><span class="brand-title fs-6">VERTEX</span><span class="brand-subtitle" style="font-size: 0.55rem;">AERIAL ARTS</span></div>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+        <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
+        <a href="index.html" class="btn btn-vertex-outline btn-vertex-sm"><i class="bi bi-house me-1"></i> Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 404 Body -->
+  <main class="error-404-container my-auto">
+    <div class="container text-center">
+      <div class="mb-4">
+        <!-- Stylized Aerial Apparatus Icon / Number -->
+        <div class="display-1 fw-bold text-wine" style="letter-spacing: -0.05em; line-height: 1;">
+          4<i class="bi bi-triangle-half text-gold fs-2 mx-1"></i>4
+        </div>
+      </div>
+      <div class="eyebrow eyebrow-center mb-3">Altitude Warning</div>
+      <h1 class="display-5 fw-bold mb-3">Looks Like You've Left the Ground</h1>
+      <p class="lead text-secondary-themed mb-4 mx-auto" style="max-width: 540px;">
+        The aerial route or page you are reaching for does not exist in our studio rigging log. Let us guide you back to solid ground or into a scheduled class.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="index.html" class="btn-vertex btn-vertex-primary">
+          <i class="bi bi-house-door me-1"></i> Back to Homepage
+        </a>
+        <a href="classes.html" class="btn-vertex btn-vertex-outline">
+          <i class="bi bi-grid me-1"></i> Explore Classes
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-3 border-top border-secondary border-opacity-10 text-center small text-muted-themed bg-body">
+    <div class="container">
+      &copy; 2026 Vertex Aerial Arts. Circus & Aerial Performance Studio.
+    </div>
+  </footer>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUMIÈRE: Winter Solstice Showcase — VERTEX AERIAL ARTS</title>
+  <meta name="description" content="Production case study of LUMIÈRE, the annual Winter Solstice Showcase at Vertex Aerial Arts. Production notes, apparatus acts, and gallery photography.">
+  <meta name="keywords" content="circus showcase case study, Lumiere aerial show, aerial silks performance, circus stage lighting">
+  <meta property="og:title" content="LUMIÈRE Showcase Case Study — VERTEX AERIAL ARTS">
+  <meta property="og:description" content="Production case study and performance photo gallery of LUMIÈRE.">
+  <meta property="og:image" content="assets/images/showcases/showcase-main.jpg">
+
+    <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-vertex" aria-label="Main Navigation">
+      <div class="container-fluid px-lg-5">
+        <a class="navbar-brand navbar-brand-custom" href="index.html">
+          <div class="brand-icon-box"><i class="bi bi-triangle-half"></i></div>
+          <div><span class="brand-title">VERTEX</span><span class="brand-subtitle">AERIAL ARTS</span></div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
+          <button class="btn btn-vertex-outline btn-vertex-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#vertexMobileNav"><i class="bi bi-list fs-5"></i></button>
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex">
+          <ul class="navbar-nav align-items-center gap-1">
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-link-vertex dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Home <i class="bi bi-chevron-down small ms-1"></i></a>
+              <ul class="dropdown-menu dropdown-menu-vertex">
+                <li><a class="dropdown-item dropdown-item-vertex" href="index.html"><i class="bi bi-film me-2"></i>Home 1 (Cinematic)</a></li>
+                <li><a class="dropdown-item dropdown-item-vertex" href="home-2.html"><i class="bi bi-layout-split me-2"></i>Home 2 (Editorial)</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="classes.html">Classes</a></li>
+
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="instructors.html">Instructors</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex active" href="showcases.html">Showcases</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="studio.html">Studio</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme">
+            <i class="bi bi-sun"></i>
+          </button>
+          <a href="signup.html" class="btn-vertex btn-vertex-primary btn-vertex-sm">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end offcanvas-vertex" tabindex="-1" id="vertexMobileNav">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-10 py-3">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;"><i class="bi bi-triangle-half"></i></div>
+        <span class="brand-title fs-6">VERTEX AERIAL</span>
+      </div>
+      <button type="button" class="btn-close-custom" data-bs-dismiss="offcanvas"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <div>
+        <div class="accordion accordion-flush" id="mobShowDetAccordion">
+          <div class="border-bottom border-secondary border-opacity-10 py-2">
+            <div class="d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#mobSubHomeShowDet" role="button">
+              <span class="mobile-nav-link border-0 p-0">Home</span><i class="bi bi-chevron-down small text-muted"></i>
+            </div>
+            <div id="mobSubHomeShowDet" class="collapse" data-bs-parent="#mobShowDetAccordion">
+              <ul class="mobile-sub-menu">
+                <li><a class="mobile-sub-link" href="index.html">Home 1 (Cinematic)</a></li>
+                <li><a class="mobile-sub-link" href="home-2.html">Home 2 (Editorial)</a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="mobile-nav-link" href="classes.html">Classes</a>
+          <a class="mobile-nav-link" href="instructors.html">Instructors</a>
+          <a class="mobile-nav-link active" href="showcases.html">Showcases</a>
+          <a class="mobile-nav-link" href="studio.html">Studio Space</a>
+          <a class="mobile-nav-link" href="about.html">About Vertex</a>
+          <a class="mobile-nav-link" href="contact.html">Contact & Location</a>
+          <a class="mobile-nav-link" href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary border-opacity-10">
+        <a href="signup.html" class="btn-vertex btn-vertex-primary w-100 text-center">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="section-padding-sm section-darker border-bottom border-secondary border-opacity-10 text-center">
+      <div class="container-fluid px-lg-5">
+        <nav aria-label="breadcrumb" class="mb-3 d-flex justify-content-center">
+          <ol class="breadcrumb mb-0 small justify-content-center">
+            <li class="breadcrumb-item"><a href="index.html" class="text-secondary-themed">Home</a></li>
+            <li class="breadcrumb-item"><a href="showcases.html" class="text-secondary-themed">Showcases</a></li>
+            <li class="breadcrumb-item active text-gold" aria-current="page">LumiÃ¨re 2026</li>
+          </ol>
+        </nav>
+
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8 text-center">
+            <div class="d-flex flex-wrap gap-2 mb-3 justify-content-center">
+              <span class="badge bg-warning text-dark text-uppercase">Annual Production</span>
+              <span class="badge bg-secondary text-uppercase">Winter 2026</span>
+              <span class="badge bg-dark border border-secondary text-uppercase">Vertex Black Box Stage</span>
+            </div>
+            <h1 class="display-4 fw-bold mb-3 text-center">LUMIÃˆRE: Winter Solstice Showcase</h1>
+            <p class="lead text-secondary-themed mb-4 mx-auto text-center" style="max-width: 680px;">
+              An immersive 90-minute evening of multi-apparatus aerial choreography exploring light, shadow, and kinetic velocity amidst the darkest night of the year.
+            </p>
+            <div class="d-flex justify-content-center">
+              <a href="showcases.html" class="btn-vertex btn-vertex-outline btn-vertex-sm">
+                <i class="bi bi-arrow-left"></i> Back to Showcase Archive
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div class="vertex-lightbox" id="vertexLightbox" role="dialog" aria-modal="true" aria-label="Showcase Lightbox Viewer">
+    <div class="lightbox-content">
+      <button class="lightbox-close" aria-label="Close Lightbox">&times;</button>
+      <button class="lightbox-nav lightbox-prev" aria-label="Previous Image"><i class="bi bi-chevron-left"></i></button>
+      <img src="assets/images/showcases/showcase-main.jpg" alt="Showcase Photo">
+      <div class="lightbox-caption"></div>
+      <button class="lightbox-nav lightbox-next" aria-label="Next Image"><i class="bi bi-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer-vertex">
+    <div class="container-fluid px-lg-5">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-icon-box"><i class="bi bi-triangle-half"></i></div>
+            <div><span class="brand-title">VERTEX</span><span class="brand-subtitle">AERIAL ARTS</span></div>
+          </div>
+          <p class="text-secondary-themed mb-4 pe-lg-4">
+            A premier circus arts and aerial movement studio dedicated to artistic expression, athletic rigor, and performance excellence. Defy gravity. Find your movement.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Vimeo"><i class="bi bi-vimeo"></i></a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-heading">Disciplines</h4>
+          <ul class="footer-links">
+            <li><a href="aerial-silks.html">Aerial Silks</a></li>
+            <li><a href="aerial-hoop.html">Aerial Hoop (Lyra)</a></li>
+            <li><a href="aerial-hammock.html">Aerial Hammock</a></li>
+            <li><a href="trapeze.html">Static Trapeze</a></li>
+            <li><a href="circus-fundamentals.html">Circus Fundamentals</a></li>
+            <li><a href="conditioning.html">Conditioning & Flexibility</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-heading">Studio & Academy</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Vertex</a></li>
+            <li><a href="instructors.html">Instructors Faculty</a></li>
+            <li><a href="showcases.html">Showcase Archive</a></li>
+            <li><a href="studio.html">Rigging & Facility</a></li>
+            <li><a href="contact.html">Contact & Location</a></li>
+            <li><a href="documentation/index.html">Template Documentation</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-heading">Studio Contact</h4>
+          <p class="text-secondary-themed mb-2"><i class="bi bi-geo-alt text-wine me-2"></i> 440 Studio Way, Loft District, CA 90210</p>
+          <p class="text-secondary-themed mb-2"><i class="bi bi-envelope text-wine me-2"></i> info@vertexaerialarts.demo</p>
+          <p class="text-secondary-themed mb-3"><i class="bi bi-telephone text-wine me-2"></i> (555) 392-8374</p>
+          <div class="small text-muted-themed mb-3">Mon – Fri: 8am – 9:30pm | Sat – Sun: 9am – 6pm</div>
+          <form class="vertex-newsletter-form">
+            <div class="input-group">
+              <input type="email" class="form-control form-control-vertex" placeholder="Your email for updates..." required>
+              <button class="btn btn-vertex-primary btn-vertex-sm" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="newsletter-status mt-2 d-none"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Vertex Aerial Arts. All rights reserved. Demo website template.</div>
+        <div class="d-flex gap-3">
+          <a href="about.html" class="text-muted-themed">Privacy Policy</a>
+          <a href="about.html" class="text-muted-themed">Terms & Safety Waiver</a>
+          <a href="404.html" class="text-muted-themed">404 Error</a>
+          <a href="coming-soon.html" class="text-muted-themed">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--modal-bg); border: 1px solid var(--border-color); color: var(--text-primary);">
+        <div class="modal-header border-bottom border-secondary border-opacity-10">
+          <h5 class="modal-title font-heading fw-bold" id="bookingModalLabel"><i class="bi bi-calendar-plus text-wine me-2"></i>Book an Aerial Class</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(var(--bs-theme-invert, 1));"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="bookingModalStatus" class="d-none mb-3"></div>
+          <form id="bookingModalForm">
+            <div class="mb-3">
+              <label for="modalName" class="form-label-vertex">Full Name</label>
+              <input type="text" class="form-control form-control-vertex" id="modalName" name="modalName" placeholder="Your full name" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="modalEmail" class="form-label-vertex">Email Address</label>
+                <input type="email" class="form-control form-control-vertex" id="modalEmail" name="modalEmail" placeholder="name@example.com" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="modalPhone" class="form-label-vertex">Phone Number</label>
+                <input type="tel" class="form-control form-control-vertex" id="modalPhone" name="modalPhone" placeholder="(555) 000-0000" required>
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="modalDisciplineSelect" class="form-label-vertex">Discipline</label>
+                <select class="form-select form-select-vertex" id="modalDisciplineSelect" name="modalDiscipline" required>
+                  <option value="Silks Level 1">Aerial Silks: Foundations</option>
+                  <option value="Lyra Dynamics">Aerial Hoop: Spins & Flow</option>
+                  <option value="Hammock Flow">Aerial Hammock: Flow</option>
+                  <option value="Static Trapeze">Static Trapeze: Balance</option>
+                  <option value="Circus Fundamentals">Circus Fundamentals</option>
+                  <option value="Aerial Conditioning">Conditioning & Flexibility</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="modalLevelSelect" class="form-label-vertex">Experience Level</label>
+                <select class="form-select form-select-vertex" id="modalLevelSelect" name="modalLevel" required>
+                  <option value="Beginner">Beginner (First time)</option>
+                  <option value="Intermediate">Intermediate (1+ years)</option>
+                  <option value="Advanced">Advanced / Performer</option>
+                </select>
+              </div>
+            </div>
+            <div class="small text-muted-themed mb-4"><i class="bi bi-info-circle me-1"></i> Class sizes are strictly capped at 6 students. Safe apparatus placement confirmed upon booking.</div>
+            <button type="submit" class="btn-vertex btn-vertex-primary w-100">Confirm Class Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" aria-label="Back to Top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

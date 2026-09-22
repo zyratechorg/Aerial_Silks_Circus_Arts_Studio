@@ -1,0 +1,684 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERTEX AERIAL ARTS — Performance Editorial Edition (Home 2)</title>
+  <meta name="description" content="Editorial presentation of Vertex Aerial Arts. Explore the intersection of technical circus discipline and theatrical flight.">
+  <meta name="keywords" content="aerial arts, circus arts editorial, silks, lyra, aerial hammock, trapeze, circus academy">
+  <meta property="og:title" content="VERTEX AERIAL ARTS — Strength. Grace. Flight.">
+  <meta property="og:description" content="Experience the performance-editorial edition of Vertex Aerial Arts.">
+  <meta property="og:image" content="assets/images/aerial-hoop/hoop-hero.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+
+  <!-- Vendor CSS -->
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       TOP NAVIGATION BAR
+       ======================================================================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-vertex" aria-label="Main Navigation">
+      <div class="container-fluid px-lg-5">
+        <a class="navbar-brand navbar-brand-custom" href="index.html">
+          <div class="brand-icon-box">
+            <i class="bi bi-triangle-half"></i>
+          </div>
+          <div>
+            <span class="brand-title">VERTEX</span>
+            <span class="brand-subtitle">AERIAL ARTS</span>
+          </div>
+        </a>
+
+        <!-- Mobile Controls (RTL + Theme + Hamburger) -->
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme">
+            <i class="bi bi-sun"></i>
+          </button>
+          <button class="btn btn-vertex-outline btn-vertex-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#vertexMobileNav" aria-controls="vertexMobileNav" aria-label="Open Navigation Menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex" id="navbarNavDropdown">
+          <ul class="navbar-nav align-items-center gap-1">
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-link-vertex dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Home <i class="bi bi-chevron-down small ms-1"></i>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-vertex">
+                <li><a class="dropdown-item dropdown-item-vertex" href="index.html"><i class="bi bi-film me-2 text-wine"></i>Home 1 (Cinematic)</a></li>
+                <li><a class="dropdown-item dropdown-item-vertex active" href="home-2.html"><i class="bi bi-layout-split me-2 text-gold"></i>Home 2 (Editorial)</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="classes.html">Classes</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="instructors.html">Instructors</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="showcases.html">Showcases</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="studio.html">Studio</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <!-- Desktop Right Utility & CTAs -->
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme">
+            <i class="bi bi-sun"></i>
+          </button>
+          <a href="signup.html" class="btn-vertex btn-vertex-primary btn-vertex-sm">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end offcanvas-vertex" tabindex="-1" id="vertexMobileNav" aria-labelledby="vertexMobileNavLabel">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-10 py-3">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;">
+          <i class="bi bi-triangle-half"></i>
+        </div>
+        <span class="brand-title fs-6">VERTEX AERIAL</span>
+      </div>
+      <button type="button" class="btn-close-custom" data-bs-dismiss="offcanvas" aria-label="Close menu">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <div>
+        <div class="accordion accordion-flush" id="mobileMenuAccordion2">
+          <div class="border-bottom border-secondary border-opacity-10 py-2">
+            <div class="d-flex justify-content-between align-items-center" data-bs-toggle="collapse" data-bs-target="#mobSubHome2" role="button">
+              <span class="mobile-nav-link border-0 p-0 active">Home</span>
+              <i class="bi bi-chevron-down small text-muted"></i>
+            </div>
+            <div id="mobSubHome2" class="collapse show" data-bs-parent="#mobileMenuAccordion2">
+              <ul class="mobile-sub-menu">
+                <li><a class="mobile-sub-link" href="index.html">Home 1 (Cinematic)</a></li>
+                <li><a class="mobile-sub-link active" href="home-2.html">Home 2 (Editorial)</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <a class="mobile-nav-link" href="classes.html">Classes</a>
+          <a class="mobile-nav-link" href="instructors.html">Instructors</a>
+          <a class="mobile-nav-link" href="showcases.html">Showcases</a>
+          <a class="mobile-nav-link" href="studio.html">Studio Space</a>
+          <a class="mobile-nav-link" href="about.html">About Vertex</a>
+          <a class="mobile-nav-link" href="contact.html">Contact & Location</a>
+          <a class="mobile-nav-link" href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+
+      <div class="pt-4 border-top border-secondary border-opacity-10">
+        <a href="signup.html" class="btn-vertex btn-vertex-primary w-100 text-center">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- ========================================================================
+         HERO SPLIT (Performance Editorial Edition - Centered Left Content)
+         ======================================================================== -->
+    <section class="hero-split" aria-label="Editorial Split Hero">
+      <div class="container-fluid px-lg-5">
+        <div class="row align-items-center g-5">
+          <!-- Left Content -->
+          <div class="col-lg-6 split-left text-center">
+            <div class="eyebrow mx-auto">The Editorial Edition</div>
+            <h1 class="display-3 fw-bold mb-4 text-center" style="line-height: 1.05;">
+              Strength. <br>
+              <span class="text-gold font-serif fst-italic">Grace.</span> <br>
+              Flight.
+            </h1>
+            <p class="lead text-secondary-themed mb-4 mx-auto text-center" style="line-height: 1.75; max-width: 520px;">
+              A curated physical space where artistic expression meets circus discipline. Explore the mechanics of elevation, rotational inertia, and expressive storytelling across vertical aerial apparatuses.
+            </p>
+            <div class="d-flex flex-wrap gap-3 align-items-center justify-content-center mb-4">
+              <a href="signup.html" class="btn-vertex btn-vertex-gold">
+                <i class="bi bi-compass"></i> Find Your Discipline
+              </a>
+              <a href="classes.html" class="btn-vertex btn-vertex-outline">
+                <i class="bi bi-arrow-right-circle"></i> Explore Classes
+              </a>
+            </div>
+            <div class="small text-muted-themed text-center">
+              <i class="bi bi-shield-check text-wine me-2"></i>Rigged with certified aircraft cables, rated steel trusses & 8" crash mats.
+            </div>
+          </div>
+
+          <!-- Right Performer Frame with Floating Stat -->
+          <div class="col-lg-6 split-right">
+            <div class="position-relative h-100">
+              <img src="assets/images/aerial-hoop/hoop-hero.jpg" alt="Aerial lyra hoop artist in dramatic arched split pose" class="split-performer-img">
+              <div class="floating-stat-card">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="brand-icon-box" style="width: 48px; height: 48px;">
+                    <i class="bi bi-award fs-4"></i>
+                  </div>
+                  <div>
+                    <div class="h5 mb-0 fw-bold">Academy Faculty</div>
+                    <div class="small text-muted">Certified circus coaches & stage artists</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         PERFORMANCE STATISTICS STRIP
+         ======================================================================== -->
+    <section class="stats-strip" aria-label="Studio Statistics">
+      <div class="container-fluid px-lg-5">
+        <div class="row g-4 text-center">
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-wine" data-counter="8" data-suffix="+">8+</div>
+            <div class="stat-label">Disciplines Taught</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-gold" data-counter="20" data-suffix="+">20+</div>
+            <div class="stat-label">Weekly Classes</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-cobalt" data-counter="4" data-suffix="">4</div>
+            <div class="stat-label">Training Levels</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-white" data-counter="12" data-suffix="+">12+</div>
+            <div class="stat-label">Annual Showcases & Labs</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         DISCIPLINE GRID (Large Image Grid)
+         ======================================================================== -->
+    <section class="section-padding" aria-labelledby="disciplineGridHeading">
+      <div class="container-fluid px-lg-5">
+        <div class="row section-header align-items-end">
+          <div class="col-lg-7">
+            <div class="eyebrow">Curated Apparatus Portfolio</div>
+            <h2 id="disciplineGridHeading" class="section-title">The Five Disciplines of Vertex</h2>
+            <p class="section-subtitle">
+              From the flowing tactile surrender of silks to the rigid kinetic spin of steel lyra, choose an apparatus that speaks to your physical ambition.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+            <a href="classes.html" class="btn-vertex btn-vertex-outline btn-vertex-sm">
+              View Class Schedule <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Silks -->
+          <div class="col-md-6 col-lg-4">
+            <a href="aerial-silks.html" class="discipline-card">
+              <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Silks" class="discipline-card-bg">
+              <div class="discipline-card-overlay"></div>
+              <div class="discipline-card-content">
+                <span class="badge bg-danger mb-2 text-uppercase">01 / Fabric</span>
+                <h3 class="h4 mb-1">Aerial Silks</h3>
+                <p class="small text-white-50 mb-3">Climbs, open drops, rotational cascades, and vertical choreography.</p>
+                <span class="text-gold small fw-bold">Explore Curriculum <i class="bi bi-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Lyra -->
+          <div class="col-md-6 col-lg-4">
+            <a href="aerial-hoop.html" class="discipline-card">
+              <img src="assets/images/aerial-hoop/hoop-hero.jpg" alt="Lyra" class="discipline-card-bg">
+              <div class="discipline-card-overlay"></div>
+              <div class="discipline-card-content">
+                <span class="badge bg-primary mb-2 text-uppercase">02 / Steel</span>
+                <h3 class="h4 mb-1">Aerial Hoop (Lyra)</h3>
+                <p class="small text-white-50 mb-3">Spins, top-bar balances, split poses, and sculptural circular geometry.</p>
+                <span class="text-gold small fw-bold">Explore Curriculum <i class="bi bi-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Hammock -->
+          <div class="col-md-6 col-lg-4">
+            <a href="aerial-hammock.html" class="discipline-card">
+              <img src="assets/images/hammock/hammock-hero.jpg" alt="Hammock" class="discipline-card-bg">
+              <div class="discipline-card-overlay"></div>
+              <div class="discipline-card-content">
+                <span class="badge bg-dark border border-secondary mb-2 text-uppercase">03 / Sling</span>
+                <h3 class="h4 mb-1">Aerial Hammock</h3>
+                <p class="small text-white-50 mb-3">Supported sling loops, continuous dynamic transitions, and fluid aerial dance.</p>
+                <span class="text-gold small fw-bold">Explore Curriculum <i class="bi bi-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Trapeze -->
+          <div class="col-md-6 col-lg-6">
+            <a href="trapeze.html" class="discipline-card">
+              <img src="assets/images/trapeze/trapeze-hero.jpg" alt="Trapeze" class="discipline-card-bg">
+              <div class="discipline-card-overlay"></div>
+              <div class="discipline-card-content">
+                <span class="badge bg-warning text-dark mb-2 text-uppercase">04 / Bar</span>
+                <h3 class="h4 mb-1">Static Trapeze</h3>
+                <p class="small text-white-50 mb-3">Classic circus bar discipline, beats, ankle hangs, and momentum balance.</p>
+                <span class="text-gold small fw-bold">Explore Curriculum <i class="bi bi-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Circus Fundamentals -->
+          <div class="col-md-12 col-lg-6">
+            <a href="circus-fundamentals.html" class="discipline-card">
+              <img src="assets/images/circus/circus-hero.jpg" alt="Circus Fundamentals" class="discipline-card-bg">
+              <div class="discipline-card-overlay"></div>
+              <div class="discipline-card-content">
+                <span class="badge bg-info text-dark mb-2 text-uppercase">05 / Ground</span>
+                <h3 class="h4 mb-1">Circus Fundamentals & Hand Balance</h3>
+                <p class="small text-white-50 mb-3">Acrobatic tumbling, hand balancing canes, spatial coordination, and ground conditioning.</p>
+                <span class="text-gold small fw-bold">Explore Curriculum <i class="bi bi-arrow-right"></i></span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TRAINING PHILOSOPHY PROGRESSION
+         ======================================================================== -->
+    <section class="section-padding section-darker" aria-labelledby="philosophyHeading">
+      <div class="container-fluid px-lg-5">
+        <div class="row section-header text-center justify-content-center">
+          <div class="col-lg-8">
+            <div class="eyebrow eyebrow-center">Pedagogical Method</div>
+            <h2 id="philosophyHeading" class="section-title">Technique &rarr; Strength &rarr; Flow &rarr; Performance</h2>
+            <p class="section-subtitle mx-auto">
+              Our 4-stage progression ensures you master essential joint safety and muscular engagement before ascending to complex theatrical sequences.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Step 1 -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100 border border-secondary border-opacity-10 bg-body">
+              <div class="text-gold fw-bold small text-uppercase mb-2">Stage 01</div>
+              <h3 class="h4 mb-3">Technique</h3>
+              <p class="small text-secondary-themed mb-0">
+                Understanding grip mechanics, joint stacking, and safe knot geometry on the apparatus. Building the neurological pathways of vertical alignment.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100 border border-secondary border-opacity-10 bg-body">
+              <div class="text-wine fw-bold small text-uppercase mb-2">Stage 02</div>
+              <h3 class="h4 mb-3">Strength</h3>
+              <p class="small text-secondary-themed mb-0">
+                Developing latissimus pull power, core compression for clean inversions, and forearm endurance necessary to sustain altitude with composure.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100 border border-secondary border-opacity-10 bg-body">
+              <div class="text-cobalt fw-bold small text-uppercase mb-2">Stage 03</div>
+              <h3 class="h4 mb-3">Flow</h3>
+              <p class="small text-secondary-themed mb-0">
+                Erasing transitions between static poses. Moving smoothly to tempo, integrating continuous momentum, and finding breath in inverted postures.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="col-sm-6 col-lg-3">
+            <div class="p-4 rounded-3 h-100 border border-secondary border-opacity-10 bg-body">
+              <div class="text-warning fw-bold small text-uppercase mb-2">Stage 04</div>
+              <h3 class="h4 mb-3">Performance</h3>
+              <p class="small text-secondary-themed mb-0">
+                Commanding theatrical stage lights. Expressing character, musicality, and deliberate emotional narrative in our studio showcases.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         FEATURED INSTRUCTORS (Horizontal Editorial Layout)
+         ======================================================================== -->
+    <section class="section-padding" aria-labelledby="featuredFacultyHeading">
+      <div class="container-fluid px-lg-5">
+        <div class="row section-header align-items-end">
+          <div class="col-lg-7">
+            <div class="eyebrow">Faculty Profiles</div>
+            <h2 id="featuredFacultyHeading" class="section-title">Directed by Seasoned Artists</h2>
+            <p class="section-subtitle">
+              Learn from educators who treat circus as both a high-performance athletic craft and a profound fine art.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end mt-3 mt-lg-0">
+            <a href="instructors.html" class="btn-vertex btn-vertex-outline btn-vertex-sm">
+              All 12+ Instructors <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Elena Horizontal -->
+          <div class="col-lg-6">
+            <div class="card-vertex p-4">
+              <div class="row g-4 align-items-center">
+                <div class="col-sm-5">
+                  <div class="rounded-3 overflow-hidden" style="aspect-ratio: 1/1;">
+                    <img src="assets/images/instructors/elena-vance.jpg" alt="Elena Vance" class="w-100 h-100 object-fit-cover">
+                  </div>
+                </div>
+                <div class="col-sm-7">
+                  <span class="badge bg-danger mb-2 text-uppercase">Silks Director</span>
+                  <h3 class="h4 mb-1">Elena Vance</h3>
+                  <p class="small text-secondary-themed mb-3">
+                    Former international aerial soloist with over 12 years of specialized fabric choreography and student conditioning guidance.
+                  </p>
+                  <a href="instructor-details.html" class="btn btn-vertex-outline btn-vertex-sm">View Full Biography</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marcus Horizontal -->
+          <div class="col-lg-6">
+            <div class="card-vertex p-4">
+              <div class="row g-4 align-items-center">
+                <div class="col-sm-5">
+                  <div class="rounded-3 overflow-hidden" style="aspect-ratio: 1/1;">
+                    <img src="assets/images/instructors/marcus-chen.jpg" alt="Marcus Chen" class="w-100 h-100 object-fit-cover">
+                  </div>
+                </div>
+                <div class="col-sm-7">
+                  <span class="badge bg-primary mb-2 text-uppercase">Trapeze Head</span>
+                  <h3 class="h4 mb-1">Marcus Chen</h3>
+                  <p class="small text-secondary-themed mb-3">
+                    Head of Rigging Engineering and static trapeze instruction, emphasizing anatomical safety, bar craft, and rhythm dynamics.
+                  </p>
+                  <a href="instructor-details.html" class="btn btn-vertex-outline btn-vertex-sm">View Full Biography</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         UPCOMING SHOWCASE (Dramatic Event Card)
+         ======================================================================== -->
+    <section class="section-padding section-darker" aria-labelledby="upcomingShowcaseHeading">
+      <div class="container-fluid px-lg-5">
+        <div class="row section-header">
+          <div class="col-lg-6">
+            <div class="eyebrow">Studio Calendar</div>
+            <h2 id="upcomingShowcaseHeading" class="section-title">Upcoming Live Showcase</h2>
+          </div>
+        </div>
+
+        <div class="card-vertex overflow-hidden border border-secondary border-opacity-10">
+          <div class="row g-0">
+            <div class="col-lg-7 position-relative" style="min-height: 400px;">
+              <img src="assets/images/showcases/showcase-main.jpg" alt="Aerial showcase stage with purple and gold spotlights" class="w-100 h-100 object-fit-cover">
+              <div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(90deg, rgba(10,13,19,0.1) 0%, rgba(10,13,19,0.85) 100%);"></div>
+            </div>
+            <div class="col-lg-5 p-4 p-xl-5 d-flex flex-column justify-content-center bg-body">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-warning text-dark text-uppercase">Live Production</span>
+                <span class="small text-muted-themed"><i class="bi bi-calendar-event me-1"></i>November 14 & 15, 2026</span>
+              </div>
+              <h3 class="h2 mb-3">LUMIÈRE: The Night of Flights</h3>
+              <p class="text-secondary-themed mb-4">
+                A two-evening theatrical gala showcasing collaborative acts from Vertex student artists and resident faculty across silks, paired hoop, and dynamic trapeze.
+              </p>
+
+              <div class="row g-3 mb-4">
+                <div class="col-sm-6">
+                  <div class="small fw-bold text-uppercase text-muted-themed">Venue</div>
+                  <div class="small">Vertex Black Box Stage, Loft 4B</div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="small fw-bold text-uppercase text-muted-themed">Showtimes</div>
+                  <div class="small">6:30 PM & 8:30 PM Both Nights</div>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3">
+                <a href="showcase-details.html" class="btn-vertex btn-vertex-primary btn-vertex-sm">
+                  <i class="bi bi-ticket-perforated"></i> View Showcase Details
+                </a>
+                <a href="showcases.html" class="btn-vertex btn-vertex-outline btn-vertex-sm">
+                  Showcase Archive
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         FINAL CTA (Find Your Discipline)
+         ======================================================================== -->
+    <section class="cta-banner" aria-label="Find Your Discipline">
+      <div class="container position-relative z-1 text-center">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <div class="eyebrow eyebrow-center">Step into the Studio</div>
+            <h2 class="display-5 fw-bold mb-3">Find Your Discipline</h2>
+            <p class="lead text-secondary-themed mb-4 mx-auto" style="max-width: 580px;">
+              Whether your passion lies in the high-flying silk wraps or the circular beauty of the lyra, our coaches will guide every single step.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="classes.html" class="btn-vertex btn-vertex-gold">
+                <i class="bi bi-grid-3x3-gap"></i> Explore Classes
+              </a>
+              <button class="btn-vertex btn-vertex-outline" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                <i class="bi bi-calendar-check"></i> Book a Class
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-vertex">
+    <div class="container-fluid px-lg-5">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-icon-box">
+              <i class="bi bi-triangle-half"></i>
+            </div>
+            <div>
+              <span class="brand-title">VERTEX</span>
+              <span class="brand-subtitle">AERIAL ARTS</span>
+            </div>
+          </div>
+          <p class="text-secondary-themed mb-4 pe-lg-4">
+            A premier circus arts and aerial movement studio dedicated to artistic expression, athletic rigor, and performance excellence. Defy gravity. Find your movement.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Vimeo"><i class="bi bi-vimeo"></i></a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-heading">Disciplines</h4>
+          <ul class="footer-links">
+            <li><a href="aerial-silks.html">Aerial Silks</a></li>
+            <li><a href="aerial-hoop.html">Aerial Hoop (Lyra)</a></li>
+            <li><a href="aerial-hammock.html">Aerial Hammock</a></li>
+            <li><a href="trapeze.html">Static Trapeze</a></li>
+            <li><a href="circus-fundamentals.html">Circus Fundamentals</a></li>
+            <li><a href="conditioning.html">Conditioning & Flexibility</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-heading">Studio & Academy</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Vertex</a></li>
+            <li><a href="instructors.html">Instructors Faculty</a></li>
+            <li><a href="showcases.html">Showcase Archive</a></li>
+            <li><a href="studio.html">Rigging & Facility</a></li>
+            <li><a href="contact.html">Contact & Location</a></li>
+            <li><a href="documentation/index.html">Template Documentation</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-heading">Studio Contact</h4>
+          <p class="text-secondary-themed mb-2">
+            <i class="bi bi-geo-alt text-wine me-2"></i> 440 Studio Way, Loft District, CA 90210
+          </p>
+          <p class="text-secondary-themed mb-2">
+            <i class="bi bi-envelope text-wine me-2"></i> info@vertexaerialarts.demo
+          </p>
+          <p class="text-secondary-themed mb-3">
+            <i class="bi bi-telephone text-wine me-2"></i> (555) 392-8374
+          </p>
+          <div class="small text-muted-themed mb-3">Mon – Fri: 8am – 9:30pm | Sat – Sun: 9am – 6pm</div>
+
+          <form class="vertex-newsletter-form">
+            <div class="input-group">
+              <input type="email" class="form-control form-control-vertex" placeholder="Your email for updates..." required>
+              <button class="btn btn-vertex-primary btn-vertex-sm" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="newsletter-status mt-2 d-none"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          &copy; 2026 Vertex Aerial Arts. All rights reserved. Demo website template.
+        </div>
+        <div class="d-flex gap-3">
+          <a href="about.html" class="text-muted-themed">Privacy Policy</a>
+          <a href="about.html" class="text-muted-themed">Terms & Safety Waiver</a>
+          <a href="404.html" class="text-muted-themed">404 Error</a>
+          <a href="coming-soon.html" class="text-muted-themed">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--modal-bg); border: 1px solid var(--border-color); color: var(--text-primary);">
+        <div class="modal-header border-bottom border-secondary border-opacity-10">
+          <h5 class="modal-title font-heading fw-bold" id="bookingModalLabel">
+            <i class="bi bi-calendar-plus text-wine me-2"></i>Book an Aerial Class
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" style="filter: invert(var(--bs-theme-invert, 1));"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="bookingModalStatus" class="d-none mb-3"></div>
+          <form id="bookingModalForm">
+            <div class="mb-3">
+              <label for="modalName" class="form-label-vertex">Full Name</label>
+              <input type="text" class="form-control form-control-vertex" id="modalName" name="modalName" placeholder="Your full name" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="modalEmail" class="form-label-vertex">Email Address</label>
+                <input type="email" class="form-control form-control-vertex" id="modalEmail" name="modalEmail" placeholder="name@example.com" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="modalPhone" class="form-label-vertex">Phone Number</label>
+                <input type="tel" class="form-control form-control-vertex" id="modalPhone" name="modalPhone" placeholder="(555) 000-0000" required>
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="modalDisciplineSelect" class="form-label-vertex">Discipline</label>
+                <select class="form-select form-select-vertex" id="modalDisciplineSelect" name="modalDiscipline" required>
+                  <option value="" selected disabled>Select Apparatus</option>
+                  <option value="Silks Level 1">Aerial Silks: Foundations</option>
+                  <option value="Lyra Dynamics">Aerial Hoop: Spins & Flow</option>
+                  <option value="Hammock Flow">Aerial Hammock: Flow</option>
+                  <option value="Static Trapeze">Static Trapeze: Balance</option>
+                  <option value="Circus Acrobatics">Circus Fundamentals</option>
+                  <option value="Aerial Conditioning">Conditioning & Flexibility</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="modalLevelSelect" class="form-label-vertex">Experience Level</label>
+                <select class="form-select form-select-vertex" id="modalLevelSelect" name="modalLevel" required>
+                  <option value="Beginner">Beginner (First time)</option>
+                  <option value="Intermediate">Intermediate (1+ years)</option>
+                  <option value="Advanced">Advanced / Performer</option>
+                </select>
+              </div>
+            </div>
+            <div class="small text-muted-themed mb-4">
+              <i class="bi bi-info-circle me-1"></i> Class sizes are strictly capped at 6 students. Safe apparatus placement confirmed upon booking.
+            </div>
+            <button type="submit" class="btn-vertex btn-vertex-primary w-100">Confirm Class Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" aria-label="Back to Top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Vendor JS -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

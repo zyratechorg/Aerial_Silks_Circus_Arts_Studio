@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentation — VERTEX AERIAL ARTS Template</title>
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/css/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/rtl.css">
+  <style>
+    .doc-sidebar {
+      position: sticky;
+      top: 2rem;
+    }
+    .doc-section {
+      padding-top: 2rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 3rem;
+    }
+    pre {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 1.25rem;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      color: var(--text-primary);
+      overflow-x: auto;
+    }
+    code {
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="py-3 border-bottom border-secondary border-opacity-10 bg-body">
+    <div class="container-fluid px-lg-5 d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon-box" style="width: 34px; height: 34px; font-size: 1rem;"><i class="bi bi-triangle-half"></i></div>
+        <div><span class="brand-title fs-6">VERTEX AERIAL ARTS</span> <span class="badge bg-secondary ms-2">Template Docs v1.0</span></div>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-rtl-toggle me-2" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button><button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
+        <a href="../index.html" class="btn btn-vertex-primary btn-vertex-sm"><i class="bi bi-globe me-1"></i> Live Demo Preview</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container-fluid px-lg-5 py-5">
+    <div class="row g-5">
+      <!-- Sidebar Nav -->
+      <div class="col-lg-3">
+        <div class="doc-sidebar p-4 rounded-3 border border-secondary border-opacity-10 bg-body">
+          <h2 class="h6 fw-bold text-uppercase text-gold mb-3">Documentation Menu</h2>
+          <ul class="list-unstyled small mb-0">
+            <li class="mb-2"><a href="#intro" class="text-secondary-themed"><i class="bi bi-info-circle me-2"></i>Introduction</a></li>
+            <li class="mb-2"><a href="#structure" class="text-secondary-themed"><i class="bi bi-folder2-open me-2"></i>File Structure</a></li>
+            <li class="mb-2"><a href="#theme-system" class="text-secondary-themed"><i class="bi bi-palette me-2"></i>Theme & Colors</a></li>
+            <li class="mb-2"><a href="#typography" class="text-secondary-themed"><i class="bi bi-fonts me-2"></i>Typography</a></li>
+            <li class="mb-2"><a href="#javascript" class="text-secondary-themed"><i class="bi bi-code-slash me-2"></i>JavaScript Modules</a></li>
+            <li class="mb-2"><a href="#forms" class="text-secondary-themed"><i class="bi bi-ui-checks me-2"></i>Forms & Validation</a></li>
+            <li class="mb-2"><a href="#lightbox" class="text-secondary-themed"><i class="bi bi-aspect-ratio me-2"></i>Gallery & Lightbox</a></li>
+            <li><a href="#support" class="text-secondary-themed"><i class="bi bi-question-circle me-2"></i>Support & Credits</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Main Docs Content -->
+      <div class="col-lg-9">
+        <!-- Section: Intro -->
+        <section id="intro" class="doc-section">
+          <div class="eyebrow">Overview</div>
+          <h1 class="h2 fw-bold mb-3">Vertex Aerial Arts HTML5 Template</h1>
+          <p class="lead text-secondary-themed mb-4">
+            Thank you for using the Vertex Aerial Arts HTML template. Vertex is a modern, high-contrast, fully responsive aerial movement studio and circus arts academy website template crafted with clean semantic HTML5, Bootstrap 5.3, CSS3 custom properties, and Vanilla JavaScript.
+          </p>
+          <div class="alert alert-dark border border-secondary border-opacity-10 small">
+            <strong>Key Note:</strong> This template uses zero React, Vue, or Angular dependencies. All interactive features (theme toggle, class filtering, instructor filtering, showcase gallery lightbox, forms, and GSAP scroll triggers) run on pure Vanilla JS.
+          </div>
+        </section>
+
+        <!-- Section: Structure -->
+        <section id="structure" class="doc-section">
+          <div class="eyebrow">Architecture</div>
+          <h2 class="h3 fw-bold mb-3">File & Folder Structure</h2>
+          <p class="text-secondary-themed">The package is organized logically for fast customization and deployment:</p>
+          <pre><code>vertex-aerial-arts/
+├── index.html                  # Cinematic Homepage (Home 1)
+├── home-2.html                 # Editorial Alternate Homepage (Home 2)
+├── classes.html                # Class Directory with Multi-Criteria JS Filter
+├── class-details.html          # Individual Class Overview & Syllabus
+├── aerial-silks.html           # Dedicated Aerial Silks Discipline Page
+├── aerial-hoop.html            # Dedicated Aerial Hoop (Lyra) Discipline Page
+├── aerial-hammock.html         # Dedicated Aerial Hammock (Sling) Discipline Page
+├── trapeze.html                # Dedicated Static Trapeze Discipline Page
+├── circus-fundamentals.html    # Ground Acrobatics & Canes Discipline Page
+├── conditioning.html           # Flexibility & Core Conditioning Discipline Page
+├── instructors.html            # Faculty Directory with Category Filtering
+├── instructor-details.html     # Lead Instructor Profile & Philosophy
+├── showcases.html              # Theatrical Performance Archive with Lightbox
+├── showcase-details.html       # Case Study for Annual Winter Showcase
+├── studio.html                 # Facility, Rigging & Safety Experience Page
+├── about.html                  # Studio Story, Mission & Community Culture
+├── contact.html                # Interactive Contact & Enquiry Form
+├── login.html                  # Standalone Authentication UI Demo
+├── signup.html                 # Standalone Registration UI Demo
+├── forgot-password.html        # Front-End Password Recovery UI Demo
+├── 404.html                    # Circus-Themed 404 Error Page
+├── coming-soon.html            # Season Premiere Countdown Timer Page
+├── documentation/
+│   └── index.html              # Template Documentation (This File)
+└── assets/
+    ├── css/
+    │   ├── bootstrap.min.css   # Bootstrap 5.3 Minified Framework
+    │   ├── bootstrap-icons.min.css # Bootstrap Icons CSS
+    │   └── style.css           # Master Custom Design System & Themes
+    ├── js/
+    │   ├── bootstrap.bundle.min.js
+    │   ├── gsap.min.js         # GSAP Core Animation Engine
+    │   ├── ScrollTrigger.min.js# GSAP ScrollTrigger Plugin
+    │   └── main.js             # Master Application JavaScript
+    └── images/                 # Local High-Resolution Photography Assets</code></pre>
+        </section>
+
+        <!-- Section: Theme System -->
+        <section id="theme-system" class="doc-section">
+          <div class="eyebrow">Design Tokens</div>
+          <h2 class="h3 fw-bold mb-3">Color System & Light/Dark Mode</h2>
+          <p class="text-secondary-themed">
+            All brand colors and theme tokens are defined as CSS Custom Properties in <code>assets/css/style.css</code>. Changing any token automatically updates the entire site:
+          </p>
+          <pre><code>:root {
+  /* Default Dark Theatrical Theme */
+  --bg-primary: #0a0d13;
+  --bg-secondary: #111620;
+  --bg-card: #131924;
+  --accent-wine: #8f1238;
+  --accent-burgundy: #ad1743;
+  --accent-cobalt: #3665f3;
+  --accent-gold: #d4aa6d;
+}
+
+[data-bs-theme="light"] {
+  /* Crisp Editorial Light Theme */
+  --bg-primary: #fbf9f5;
+  --bg-secondary: #f2eee6;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+}</code></pre>
+        </section>
+
+        <!-- Section: Forms -->
+        <section id="forms" class="doc-section">
+          <div class="eyebrow">Interactivity</div>
+          <h2 class="h3 fw-bold mb-3">Forms & Authentication Demos</h2>
+          <p class="text-secondary-themed">
+            All forms (Contact, Login, Signup, Forgot Password, Booking Modal, and Newsletter) feature real-time front-end validation rules in <code>assets/js/main.js</code> with interactive status alerts.
+          </p>
+          <p class="text-secondary-themed small">
+            <strong>Important:</strong> As specified, no backend database redirects or dashboard portals exist in this template. When credentials or forms are submitted, an informative status alert appears confirming the validation.
+          </p>
+        </section>
+
+        <!-- Section: Support -->
+        <section id="support" class="doc-section border-0">
+          <div class="eyebrow">Assistance</div>
+          <h2 class="h3 fw-bold mb-3">Support & Credits</h2>
+          <p class="text-secondary-themed">
+            Built using modern web standards. Bootstrap 5.3.3, GSAP 3.12.5, Google Fonts (Space Grotesk, Manrope, Cormorant Garamond).
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="py-4 border-top border-secondary border-opacity-10 text-center small text-muted-themed bg-body">
+    <div class="container">
+      &copy; 2026 Vertex Aerial Arts. Template Documentation.
+    </div>
+  </footer>
+
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — VERTEX AERIAL ARTS</title>
+  <meta name="description"
+    content="Student portal for Vertex Aerial Arts. Book class slots by skill level, track instructor progression notes, view session schedules, register for showcases, and manage payments.">
+  <meta name="keywords"
+    content="aerial silks student dashboard, circus class booking, aerial progression tracking, student portal">
+
+  <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function () {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+
+  <!-- Vendor CSS -->
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+
+<body class="dashboard-body">
+
+  <div class="dashboard-layout">
+
+    <!-- ========================================================================
+         DASHBOARD SIDEBAR (Left from Page Top to Bottom)
+         ======================================================================== -->
+    <aside class="dashboard-sidebar" id="dashboardSidebar">
+      <!-- Retained Brand Name in Same Position -->
+      <div class="dashboard-sidebar-header d-flex justify-content-between align-items-center">
+        <a class="navbar-brand navbar-brand-custom m-0" href="index.html">
+          <div class="brand-icon-box"><i class="bi bi-triangle-half"></i></div>
+          <div><span class="brand-title">VERTEX</span><span class="brand-subtitle">AERIAL ARTS</span></div>
+        </a>
+        <button class="btn btn-close-custom dash-close-sidebar-btn" id="closeSidebarBtn" aria-label="Close sidebar">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+
+      <!-- Side Menu Navigation (Top to Bottom) -->
+      <div class="dashboard-sidebar-body">
+        <div>
+          <div class="small text-uppercase text-muted-themed fw-bold mb-3 px-2 tracking-wider"
+            style="font-size: 0.72rem;">Student Navigation</div>
+          <ul class="nav flex-column dash-side-nav gap-2" role="tablist">
+            <li class="nav-item">
+              <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabSessions" type="button"
+                role="tab">
+                <i class="bi bi-calendar-week me-2"></i> 1. Session Schedules
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabBookSlots" type="button" role="tab">
+                <i class="bi bi-lightning-charge me-2"></i> 2. Book Slots by Level
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabSkills" type="button" role="tab">
+                <i class="bi bi-journal-check me-2"></i> 3. Skill Progression
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabShowcases" type="button" role="tab">
+                <i class="bi bi-stars me-2"></i> 4. Showcase Registration
+              </button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabPayments" type="button" role="tab">
+                <i class="bi bi-credit-card me-2"></i> 5. Payments & Passes
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Side Menu Footer: Mode / Lang Controls & Logout Button -->
+        <div class="dash-sidebar-footer">
+          <div class="d-flex align-items-center justify-content-between mb-3 px-1">
+            <span class="small text-muted-themed">Mode / Lang</span>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+              <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i
+                  class="bi bi-sun"></i></button>
+            </div>
+          </div>
+          <a href="login.html"
+            class="btn btn-outline-danger w-100 d-flex align-items-center justify-content-center gap-2 py-2">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for mobile/tab offcanvas sidebar drawer -->
+    <div class="dashboard-backdrop" id="dashboardBackdrop"></div>
+
+    <!-- ========================================================================
+         MAIN CONTENT AREA
+         ======================================================================== -->
+    <div class="dashboard-main-content">
+
+      <!-- Dashboard Header: Blank in Desktop; Brand & Hamburger only in Mobile & Tab Views (<= 1024px) -->
+      <header class="dashboard-header" id="dashboardHeader">
+        <div class="dashboard-header-inner">
+          <div class="dashboard-header-brand">
+            <a class="navbar-brand navbar-brand-custom m-0" href="index.html">
+              <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;"><i
+                  class="bi bi-triangle-half"></i></div>
+              <div><span class="brand-title fs-6">VERTEX</span><span class="brand-subtitle"
+                  style="font-size: 0.55rem;">AERIAL ARTS</span></div>
+            </a>
+          </div>
+          <!-- Hamburger menu in header for 1024px & all mobile/tab views (No theme and No RTL buttons) -->
+          <div class="dashboard-header-actions">
+            <button class="btn btn-vertex-outline btn-sm dashboard-hamburger-btn" id="toggleMobileSidebarBtn"
+              aria-label="Open Navigation Menu">
+              <i class="bi bi-list fs-5"></i>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Inner Content -->
+      <div class="p-3 p-sm-4 p-xl-5">
+
+        <!-- Live Action Feedback Alert Box -->
+        <div id="dashAlert" class="d-none"></div>
+
+        <!-- Student Profile Overview Bar -->
+        <div class="dashboard-user-bar">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-7 d-flex align-items-center gap-3">
+              <img src="assets/images/instructors/elena-vance.jpg" alt="Maya Lin profile photo"
+                class="dashboard-avatar shadow-sm">
+              <div>
+                <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+                  <h1 class="h4 fw-bold mb-0">Maya Lin</h1>
+                  <span class="badge bg-danger text-uppercase fs-xs">Level 2 Silks</span>
+                  <span class="badge bg-secondary text-uppercase fs-xs">Lyra Apprentice</span>
+                  <span class="badge bg-success text-uppercase fs-xs"><i class="bi bi-shield-check"></i> Rigging
+                    Verified</span>
+                </div>
+                <div class="small text-secondary-themed">
+                  <span><strong>Student ID:</strong> #VTX-8824</span> •
+                  <span><strong>Primary Coach:</strong> Elena Vance</span> •
+                  <span><strong>Membership:</strong> 10-Class Aerial Punch Pass</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5 text-lg-end">
+              <div
+                class="d-inline-flex align-items-center gap-3 bg-body p-2 px-3 rounded-pill border border-secondary border-opacity-10">
+                <div class="text-start">
+                  <div class="small text-muted-themed">Available Balance</div>
+                  <div class="h5 fw-bold mb-0 text-gold"><span class="dash-credits-val">8</span> Class Credits</div>
+                </div>
+                <button data-bs-target="#topUpModal" data-bs-toggle="modal"
+                  class="btn btn-vertex btn-vertex-primary btn-vertex-sm">
+                  <i class="bi bi-plus-circle"></i> Top Up
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Summary Metric Cards -->
+        <div class="row g-4 mb-5">
+          <div class="col-sm-6 col-xl-3">
+            <div class="dashboard-stat-card">
+              <div class="dashboard-stat-icon bg-danger bg-opacity-10 text-danger">
+                <i class="bi bi-ticket-perforated"></i>
+              </div>
+              <div class="small text-muted-themed text-uppercase fw-bold">Active Credits</div>
+              <div class="h3 fw-bold mb-1 text-gold"><span class="dash-credits-val">8</span> Passes</div>
+              <div class="small text-secondary-themed"><i class="bi bi-clock me-1"></i>Expires in 42 days (Nov 4)</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="dashboard-stat-card">
+              <div class="dashboard-stat-icon bg-warning bg-opacity-10 text-warning">
+                <i class="bi bi-fire"></i>
+              </div>
+              <div class="small text-muted-themed text-uppercase fw-bold">Attendance Streak</div>
+              <div class="h3 fw-bold mb-1">14 Weeks</div>
+              <div class="small text-secondary-themed"><i class="bi bi-award me-1"></i>Next badge at 20 weeks</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="dashboard-stat-card">
+              <div class="dashboard-stat-icon bg-info bg-opacity-10 text-info">
+                <i class="bi bi-check2-circle"></i>
+              </div>
+              <div class="small text-muted-themed text-uppercase fw-bold">Skills Mastered</div>
+              <div class="h3 fw-bold mb-1 text-cobalt">18 / 24</div>
+              <div class="small text-secondary-themed"><i class="bi bi-arrow-up-right me-1"></i>75% to Level 3
+                evaluation</div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="dashboard-stat-card">
+              <div class="dashboard-stat-icon bg-success bg-opacity-10 text-success">
+                <i class="bi bi-star"></i>
+              </div>
+              <div class="small text-muted-themed text-uppercase fw-bold">Upcoming Showcase</div>
+              <div class="h3 fw-bold mb-1">LUMIÈRE 2026</div>
+              <div class="small text-secondary-themed"><i class="bi bi-calendar-event me-1"></i>Dec 21 • Act 3 Duo Silks
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Panes Content (Controlled by Left Side Menu) -->
+        <div class="tab-content">
+
+          <!-- ==================================================================
+               MODULE 1: VIEW SESSION SCHEDULES
+               ================================================================== -->
+          <div class="tab-pane fade show active" id="tabSessions" role="tabpanel">
+            <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+              <div>
+                <h2 class="h4 fw-bold mb-1">Your Upcoming Reserved Sessions</h2>
+                <p class="small text-secondary-themed mb-0">Classes, rehearsals, and lab appointments booked under your
+                  student account.</p>
+              </div>
+              <button class="btn btn-vertex btn-vertex-outline btn-vertex-sm" onclick="window.print()">
+                <i class="bi bi-printer me-1"></i> Print Schedule
+              </button>
+            </div>
+
+            <!-- Booked Sessions List -->
+            <div class="row g-3 mb-5">
+
+              <!-- Session 1 -->
+              <div class="col-lg-6">
+                <div class="session-booked-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <span class="badge bg-danger mb-1">Silks Level 2</span>
+                      <h3 class="h5 fw-bold mb-0">Aerial Silks Intermediate: Drops & Sequences</h3>
+                    </div>
+                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Confirmed</span>
+                  </div>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-calendar3 text-wine me-2"></i><strong>Tomorrow (Thursday)</strong> • 6:00 PM –
+                      7:15 PM (75 min)</div>
+                    <div><i class="bi bi-geo-alt text-wine me-2"></i>Main Studio Bay • Rigging Point #4</div>
+                    <div><i class="bi bi-person text-wine me-2"></i>Coach Elena Vance • 6 students max</div>
+                  </div>
+                  <div class="d-flex gap-2 border-top border-secondary border-opacity-10 pt-3">
+                    <button class="btn btn-sm btn-vertex-outline" data-bs-toggle="modal"
+                      data-bs-target="#rescheduleModal">
+                      <i class="bi bi-arrow-repeat me-1"></i> Reschedule
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger btn-cancel-session">
+                      <i class="bi bi-x-circle me-1"></i> Cancel Booking
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Session 2 -->
+              <div class="col-lg-6">
+                <div class="session-booked-card">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <span class="badge bg-warning text-dark mb-1">Flexibility & Core</span>
+                      <h3 class="h5 fw-bold mb-0">Active Splits & Shoulder Stability Conditioning</h3>
+                    </div>
+                    <span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Confirmed</span>
+                  </div>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-calendar3 text-wine me-2"></i><strong>Saturday</strong> • 10:30 AM – 11:30 AM
+                      (60 min)</div>
+                    <div><i class="bi bi-geo-alt text-wine me-2"></i>Conditioning Studio Bay B • Sprung Floor</div>
+                    <div><i class="bi bi-person text-wine me-2"></i>Coach Julian Mercer • 8 students max</div>
+                  </div>
+                  <div class="d-flex gap-2 border-top border-secondary border-opacity-10 pt-3">
+                    <button class="btn btn-sm btn-vertex-outline" data-bs-toggle="modal"
+                      data-bs-target="#rescheduleModal">
+                      <i class="bi bi-arrow-repeat me-1"></i> Reschedule
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger btn-cancel-session">
+                      <i class="bi bi-x-circle me-1"></i> Cancel Booking
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Session 3: Rehearsal -->
+              <div class="col-lg-6">
+                <div class="session-booked-card border-wine">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                      <span class="badge bg-wine text-white mb-1">Showcase Rehearsal</span>
+                      <h3 class="h5 fw-bold mb-0">LUMIÈRE Act 3 Duo Silks Staging Rehearsal</h3>
+                    </div>
+                    <span class="badge bg-info text-dark"><i class="bi bi-star-fill me-1"></i> Production Cast</span>
+                  </div>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-calendar3 text-wine me-2"></i><strong>Next Tuesday</strong> • 7:30 PM – 9:00 PM
+                      (90 min)</div>
+                    <div><i class="bi bi-geo-alt text-wine me-2"></i>Vertex Black Box Stage • Production Rigging</div>
+                    <div><i class="bi bi-person text-wine me-2"></i>Artistic Director Elena Vance & Cast</div>
+                  </div>
+                  <div class="d-flex gap-2 border-top border-secondary border-opacity-10 pt-3">
+                    <span class="small text-muted-themed"><i class="bi bi-info-circle me-1"></i>Mandatory rehearsal —
+                      contact director for conflicts.</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Past Completed Sessions Log -->
+            <div class="card-vertex p-4">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-clock-history text-gold me-2"></i>Recent Attendance History
+              </h3>
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0 small">
+                  <thead>
+                    <tr class="text-secondary-themed text-uppercase">
+                      <th>Date</th>
+                      <th>Class Session</th>
+                      <th>Instructor</th>
+                      <th>Apparatus</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Sep 18, 2026</td>
+                      <td><strong>Silks Level 2: Rotational Dynamics</strong></td>
+                      <td>Elena Vance</td>
+                      <td>Aerial Silks</td>
+                      <td><span class="badge bg-success">Attended</span></td>
+                    </tr>
+                    <tr>
+                      <td>Sep 15, 2026</td>
+                      <td><strong>Lyra Foundations: Velocity & Top Bar</strong></td>
+                      <td>Marcus Thorne</td>
+                      <td>Aerial Hoop</td>
+                      <td><span class="badge bg-success">Attended</span></td>
+                    </tr>
+                    <tr>
+                      <td>Sep 11, 2026</td>
+                      <td><strong>Ground Hand Balance & Inversions</strong></td>
+                      <td>Soraya Chen</td>
+                      <td>Ground Acrobatics</td>
+                      <td><span class="badge bg-success">Attended</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================================================================
+               MODULE 2: BOOKING CLASS SLOTS BY SKILL LEVEL
+               ================================================================== -->
+          <div class="tab-pane fade" id="tabBookSlots" role="tabpanel">
+            <div class="mb-4">
+              <h2 class="h4 fw-bold mb-1">Book Class Slots by Skill Level</h2>
+              <p class="small text-secondary-themed">
+                Select your approved training level to reserve your apparatus point. Sessions are capped at 6 students
+                to maintain strict safety standards and personalized coaching.
+              </p>
+            </div>
+
+            <!-- Skill Level Filter Buttons -->
+            <div class="filter-bar mb-4">
+              <button class="filter-btn active" data-dash-filter-level="all">All Available Slots</button>
+              <button class="filter-btn" data-dash-filter-level="level-1">Level 1 (Foundations)</button>
+              <button class="filter-btn" data-dash-filter-level="level-2">Level 2 (Intermediate)</button>
+              <button class="filter-btn" data-dash-filter-level="level-3">Level 3 (Advanced)</button>
+              <button class="filter-btn" data-dash-filter-level="open">Open Flight Lab</button>
+            </div>
+
+            <!-- Available Slots Grid -->
+            <div class="row g-3" id="availableSlotsGrid">
+
+              <!-- Slot 1: Level 2 Silks -->
+              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-2">
+                <div class="slot-card">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-danger text-uppercase">Level 2</span>
+                    <span class="slot-capacity badge bg-warning text-dark">2 Spots Left of 6</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">Silks Level 2: Dynamic Drops</h3>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-clock me-1 text-wine"></i> Friday • 6:30 PM (75 min)</div>
+                    <div><i class="bi bi-person me-1 text-wine"></i> Coach Elena Vance</div>
+                    <div><i class="bi bi-shield-check me-1 text-wine"></i> Requires clean Russian climb & invert</div>
+                  </div>
+                  <button class="btn btn-vertex btn-vertex-primary btn-sm w-100 btn-book-slot"
+                    data-class-name="Silks Level 2: Dynamic Drops">
+                    <i class="bi bi-lightning-charge"></i> Book Slot (1 Credit)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slot 2: Level 1 Lyra -->
+              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-1">
+                <div class="slot-card">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-secondary text-uppercase">Level 1</span>
+                    <span class="slot-capacity badge bg-success">4 Spots Left of 6</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">Aerial Hoop 1: Mounts & Shapes</h3>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-clock me-1 text-wine"></i> Saturday • 12:00 PM (75 min)</div>
+                    <div><i class="bi bi-person me-1 text-wine"></i> Coach Marcus Thorne</div>
+                    <div><i class="bi bi-shield-check me-1 text-wine"></i> Open to all beginner students</div>
+                  </div>
+                  <button class="btn btn-vertex btn-vertex-primary btn-sm w-100 btn-book-slot"
+                    data-class-name="Aerial Hoop 1: Mounts & Shapes">
+                    <i class="bi bi-lightning-charge"></i> Book Slot (1 Credit)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slot 3: Level 2 Hammock -->
+              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-2">
+                <div class="slot-card">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-danger text-uppercase">Level 2</span>
+                    <span class="slot-capacity badge bg-warning text-dark">1 Spot Left of 6</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">Aerial Hammock 2: Sequencing</h3>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-clock me-1 text-wine"></i> Sunday • 2:00 PM (75 min)</div>
+                    <div><i class="bi bi-person me-1 text-wine"></i> Coach Soraya Chen</div>
+                    <div><i class="bi bi-shield-check me-1 text-wine"></i> Requires Level 1 completion</div>
+                  </div>
+                  <button class="btn btn-vertex btn-vertex-primary btn-sm w-100 btn-book-slot"
+                    data-class-name="Aerial Hammock 2: Sequencing">
+                    <i class="bi bi-lightning-charge"></i> Book Slot (1 Credit)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slot 4: Open Flight Lab -->
+              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="open">
+                <div class="slot-card">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-dark border border-secondary text-uppercase">Open Gym</span>
+                    <span class="slot-capacity badge bg-success">5 Spots Left of 8</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">Open Flight Lab: Supervised Practice</h3>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-clock me-1 text-wine"></i> Sunday • 4:00 PM (90 min)</div>
+                    <div><i class="bi bi-person me-1 text-wine"></i> Rigging Supervisor on Deck</div>
+                    <div><i class="bi bi-shield-check me-1 text-wine"></i> Practice mastered syllabus skills only</div>
+                  </div>
+                  <button class="btn btn-vertex btn-vertex-primary btn-sm w-100 btn-book-slot"
+                    data-class-name="Open Flight Lab">
+                    <i class="bi bi-lightning-charge"></i> Book Slot (1 Credit)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slot 5: Level 3 Advanced -->
+              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-3">
+                <div class="slot-card border-opacity-25 border-warning">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-warning text-dark text-uppercase">Level 3 Advanced</span>
+                    <span class="slot-capacity badge bg-secondary">Coach Approval Required</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">Advanced Silks: Rotational Velocity</h3>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-clock me-1 text-wine"></i> Tuesday • 8:00 PM (90 min)</div>
+                    <div><i class="bi bi-person me-1 text-wine"></i> Coach Elena Vance</div>
+                    <div><i class="bi bi-shield-check me-1 text-wine"></i> Minimum 20 clean pullups & aerial hipkey
+                    </div>
+                  </div>
+                  <button class="btn btn-vertex btn-vertex-outline btn-sm w-100" data-bs-toggle="modal"
+                    data-bs-target="#assessmentModal">
+                    <i class="bi bi-shield-lock"></i> Request Assessment
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slot 6: Level 1 Fundamentals -->
+              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-1">
+                <div class="slot-card">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="badge bg-secondary text-uppercase">Level 1</span>
+                    <span class="slot-capacity badge bg-success">3 Spots Left of 6</span>
+                  </div>
+                  <h3 class="h5 fw-bold mb-1">Static Trapeze 1: Bar Foundations</h3>
+                  <div class="small text-secondary-themed mb-3">
+                    <div><i class="bi bi-clock me-1 text-wine"></i> Wednesday • 6:00 PM (75 min)</div>
+                    <div><i class="bi bi-person me-1 text-wine"></i> Coach Julian Mercer</div>
+                    <div><i class="bi bi-shield-check me-1 text-wine"></i> Open to beginner & crossover aerialists</div>
+                  </div>
+                  <button class="btn btn-vertex btn-vertex-primary btn-sm w-100 btn-book-slot"
+                    data-class-name="Static Trapeze 1: Bar Foundations">
+                    <i class="bi bi-lightning-charge"></i> Book Slot (1 Credit)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ==================================================================
+               MODULE 3: TRACKING SKILL PROGRESSION & INSTRUCTOR NOTES
+               ================================================================== -->
+          <div class="tab-pane fade" id="tabSkills" role="tabpanel">
+            <div class="row g-4 mb-4 align-items-center">
+              <div class="col-lg-8">
+                <h2 class="h4 fw-bold mb-1">Skill Progression Matrix & Coach Notes</h2>
+                <p class="small text-secondary-themed mb-0">
+                  Every technical element must be reviewed and signed off by certified faculty before students progress
+                  to higher rigging heights or dynamic drop sequences.
+                </p>
+              </div>
+              <div class="col-lg-4 text-lg-end">
+                <button class="btn btn-vertex btn-vertex-outline btn-sm" data-bs-toggle="modal"
+                  data-bs-target="#assessmentModal">
+                  <i class="bi bi-award me-1"></i> Request Level Assessment
+                </button>
+              </div>
+            </div>
+
+            <!-- Level 2 Progression Bar -->
+            <div class="card-vertex p-4 mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold">Level 2 Intermediate Silks Certification Pathway</span>
+                <span class="text-gold fw-bold">85% Complete (17 of 20 Skills)</span>
+              </div>
+              <div class="progress" style="height: 10px; background-color: rgba(255,255,255,0.08);">
+                <div class="progress-bar bg-gradient-wine" role="progressbar" style="width: 85%;" aria-valuenow="85"
+                  aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+              <div class="small text-muted-themed mt-2">
+                <i class="bi bi-info-circle me-1"></i>Only 3 remaining competencies needed for Level 3 prerequisite
+                eligibility.
+              </div>
+            </div>
+
+            <!-- Syllabus Matrix & Notes -->
+            <div class="card-vertex overflow-hidden">
+              <div
+                class="p-3 px-4 border-bottom border-secondary border-opacity-10 bg-body d-flex justify-content-between align-items-center">
+                <h3 class="h6 fw-bold mb-0 text-uppercase tracking-wider">Aerial Silks Level 2 Competencies</h3>
+                <span class="small text-muted-themed">Updated by Elena Vance on Sep 18, 2026</span>
+              </div>
+
+              <!-- Skill 1 -->
+              <div class="skill-row">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">French & Russian Climb to 20ft with Clean Dismount</h4>
+                    <span class="small text-secondary-themed">Tested with continuous footlock lockouts and zero grip
+                      slippage.</span>
+                  </div>
+                  <span class="badge bg-success"><i class="bi bi-check2"></i> Mastered</span>
+                </div>
+                <div class="coach-note-box">
+                  <strong>Coach Note (Elena Vance - Aug 14):</strong> “Excellent foot wrap speed. Clean Russian descent
+                  with proper rope brake technique. Cleared for high-altitude staging.”
+                </div>
+              </div>
+
+              <!-- Skill 2 -->
+              <div class="skill-row">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Aerial Inverted Straddle from Suspended Hang (No Ground Push)</h4>
+                    <span class="small text-secondary-themed">Core compression and pelvic tilt verification.</span>
+                  </div>
+                  <span class="badge bg-success"><i class="bi bi-check2"></i> Mastered</span>
+                </div>
+                <div class="coach-note-box">
+                  <strong>Coach Note (Elena Vance - Aug 28):</strong> “Shoulder engagement is solid. Knees locked
+                  straight through entire inversion arc. Great pelvic tilt control.”
+                </div>
+              </div>
+
+              <!-- Skill 3 -->
+              <div class="skill-row">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Crossback Straddle via Double Footlock Wraps</h4>
+                    <span class="small text-secondary-themed">Full split extension with hands-free safety
+                      lockout.</span>
+                  </div>
+                  <span class="badge bg-success"><i class="bi bi-check2"></i> Mastered</span>
+                </div>
+                <div class="coach-note-box">
+                  <strong>Coach Note (Elena Vance - Sep 10):</strong> “Checked off for showcase casting. Re-entry into
+                  vertical silks is fluid and graceful.”
+                </div>
+              </div>
+
+              <!-- Skill 4 -->
+              <div class="skill-row">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">360° Star Drop from Double Ankle Wrap</h4>
+                    <span class="small text-secondary-themed">Rotational velocity control, torso orientation, and safe
+                      deceleration.</span>
+                  </div>
+                  <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split"></i> In Progress</span>
+                </div>
+                <div class="coach-note-box">
+                  <strong>Coach Note (Elena Vance - Sep 18):</strong> “Good initial hip wrap. Need to maintain pointed
+                  toe tension during the second rotation before catching fabric tails. Ready for supervised low-height
+                  drop on Thursday.”
+                </div>
+              </div>
+
+              <!-- Skill 5 -->
+              <div class="skill-row">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                  <div>
+                    <h4 class="h6 fw-bold mb-1">Belay Loop Roll-up & Salto Preparation</h4>
+                    <span class="small text-secondary-themed">Complex hitch formation under bodyweight tension.</span>
+                  </div>
+                  <span class="badge bg-secondary"><i class="bi bi-flag"></i> Next in Syllabus</span>
+                </div>
+                <div class="coach-note-box text-muted-themed">
+                  Scheduled for assessment next week after Star Drop clearance.
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ==================================================================
+               MODULE 4: PERFORMANCE SHOWCASE REGISTRATION
+               ================================================================== -->
+          <div class="tab-pane fade" id="tabShowcases" role="tabpanel">
+            <div class="mb-4">
+              <h2 class="h4 fw-bold mb-1">Performance Showcases & Production Registry</h2>
+              <p class="small text-secondary-themed">
+                Track your active show casting, download stage tech riders, and submit routine proposals for upcoming
+                studio galas.
+              </p>
+            </div>
+
+            <!-- Active Registered Showcase -->
+            <div class="showcase-reg-card mb-5">
+              <div class="row g-4 align-items-center">
+                <div class="col-lg-8">
+                  <div class="d-flex align-items-center gap-2 mb-2">
+                    <span class="badge bg-wine text-white text-uppercase">Casting Confirmed</span>
+                    <span class="badge bg-dark border border-secondary text-gold">Act 3 Production</span>
+                  </div>
+                  <h3 class="h3 fw-bold mb-2">LUMIÈRE: Winter Solstice Showcase 2026</h3>
+                  <p class="text-secondary-themed mb-3">
+                    <strong>Routine:</strong> "Velocities of Dawn" (Duo Silks & Lyra)<br>
+                    <strong>Partners:</strong> Maya Lin & Julian Mercer • <strong>Music:</strong> <em>Weightless
+                      Orbit</em> (3:45 min)
+                  </p>
+
+                  <div class="row g-3 small text-secondary-themed mb-3">
+                    <div class="col-sm-6">
+                      <i class="bi bi-calendar-check text-gold me-2"></i><strong>Show Dates:</strong> Dec 21 & Dec 22,
+                      2026 (7:00 PM)
+                    </div>
+                    <div class="col-sm-6">
+                      <i class="bi bi-scissors text-gold me-2"></i><strong>Costume Fitting:</strong> Saturday, Nov 14
+                      (2:00 PM)
+                    </div>
+                    <div class="col-sm-6">
+                      <i class="bi bi-lightbulb text-gold me-2"></i><strong>Tech Rehearsal:</strong> Tuesday, Dec 15
+                      (6:00 PM)
+                    </div>
+                    <div class="col-sm-6">
+                      <i class="bi bi-file-earmark-check text-gold me-2"></i><strong>Rigging Clearance:</strong> Dual
+                      24ft Trusses (Point 3 & 4)
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 text-lg-end">
+                  <div class="d-flex flex-column gap-2">
+                    <a href="showcase-details.html" class="btn btn-vertex btn-vertex-primary btn-sm">
+                      <i class="bi bi-journal-text me-1"></i> View Showcase Case Study
+                    </a>
+                    <button class="btn btn-vertex btn-vertex-outline btn-sm"
+                      onclick="alert('Downloading Tech Rider & Rigging Spec PDF (Mock Demo)...')">
+                      <i class="bi bi-download me-1"></i> Download Tech Rider (.PDF)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Application for Next Showcase -->
+            <div class="card-vertex p-4 p-md-5">
+              <div class="row g-4">
+                <div class="col-lg-5">
+                  <span class="eyebrow"><i class="bi bi-send-check text-gold me-1"></i> Open Call</span>
+                  <h3 class="h4 fw-bold mb-2">Apply for Spring 2027 Student Showcase</h3>
+                  <p class="small text-secondary-themed mb-3">
+                    Registration is now open for students in Levels 1 through 3 to propose solo, duet, or group
+                    apparatus choreography.
+                  </p>
+                  <ul class="small text-secondary-themed list-unstyled mb-0">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-gold me-2"></i>Proposal Deadline:
+                      <strong>November 30, 2026</strong></li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-gold me-2"></i>Audition Screenings:
+                      <strong>January 10, 2027</strong></li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-gold me-2"></i>Performance Dates:
+                      <strong>April 18–19, 2027</strong></li>
+                  </ul>
+                </div>
+
+                <div class="col-lg-7">
+                  <form id="showcaseRegistrationForm">
+                    <div class="row g-3">
+                      <div class="col-sm-6">
+                        <label class="form-label-vertex">Proposed Routine Title</label>
+                        <input type="text" class="form-control-vertex" placeholder="e.g. Flight of Icarus" required>
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label-vertex">Primary Apparatus</label>
+                        <select class="form-control-vertex" required>
+                          <option value="silks">Aerial Silks</option>
+                          <option value="lyra">Aerial Hoop (Lyra)</option>
+                          <option value="hammock">Aerial Hammock</option>
+                          <option value="trapeze">Static Trapeze</option>
+                          <option value="ground">Ground Acrobatics / Canes</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label-vertex">Performance Format</label>
+                        <select class="form-control-vertex" required>
+                          <option value="solo">Solo Routine (2:30–3:00 min)</option>
+                          <option value="duo">Duo Routine (3:00–4:00 min)</option>
+                          <option value="ensemble">Ensemble Work (4:00+ min)</option>
+                        </select>
+                      </div>
+                      <div class="col-sm-6">
+                        <label class="form-label-vertex">Coach Approval Sign-off</label>
+                        <select class="form-control-vertex" required>
+                          <option value="elena">Elena Vance (Silks/Lyra)</option>
+                          <option value="julian">Julian Mercer (Trapeze/Canes)</option>
+                          <option value="marcus">Marcus Thorne (Lyra/Strength)</option>
+                          <option value="soraya">Soraya Chen (Hammock/Flex)</option>
+                        </select>
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label-vertex">Brief Artistic Vision & Music Choice</label>
+                        <textarea class="form-control-vertex" rows="3"
+                          placeholder="Describe the mood, concept, and music artist..." required></textarea>
+                      </div>
+                      <div class="col-12">
+                        <button type="submit" class="btn btn-vertex btn-vertex-primary">
+                          <i class="bi bi-send"></i> Submit Showcase Proposal
+                        </button>
+                      </div>
+                    </div>
+                    <div id="showcaseFormStatus"></div>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ==================================================================
+               MODULE 5: MANAGING PAYMENTS & CLASS PASS CREDITS
+               ================================================================== -->
+          <div class="tab-pane fade" id="tabPayments" role="tabpanel">
+            <div class="mb-4">
+              <h2 class="h4 fw-bold mb-1">Pass Credits, Billing & Payment Management</h2>
+              <p class="small text-secondary-themed">Inspect your active package credits, recharge passes, update saved
+                payment methods, and download billing receipts.</p>
+            </div>
+
+            <!-- Pass Overview & Top Up Options -->
+            <div class="row g-4 mb-5">
+              <!-- Active Pass Card -->
+              <div class="col-lg-6">
+                <div class="card-vertex p-4 h-100">
+                  <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div>
+                      <span class="badge bg-gold text-dark text-uppercase mb-1">Active Package</span>
+                      <h3 class="h4 fw-bold mb-0">10-Class Aerial Punch Pass</h3>
+                    </div>
+                    <span class="h2 fw-bold text-gold mb-0"><span class="dash-credits-val">8</span> <span
+                        class="fs-6 text-muted">credits left</span></span>
+                  </div>
+                  <div class="progress mb-3" style="height: 8px;">
+                    <div class="progress-bar bg-gold" role="progressbar" style="width: 80%;"></div>
+                  </div>
+                  <div class="small text-secondary-themed mb-4">
+                    <div><i class="bi bi-calendar-check me-2 text-gold"></i>Purchased on: <strong>August 15,
+                        2026</strong></div>
+                    <div><i class="bi bi-clock-history me-2 text-gold"></i>Expiration Date: <strong>November 4,
+                        2026</strong> (42 days left)</div>
+                    <div><i class="bi bi-arrow-repeat me-2 text-gold"></i>Auto-Renew Status: <strong>Enabled at 1 credit
+                        remaining</strong></div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-vertex btn-vertex-primary btn-sm" data-bs-toggle="modal"
+                      data-bs-target="#topUpModal">
+                      <i class="bi bi-credit-card me-1"></i> Recharge Credits
+                    </button>
+                    <button class="btn btn-vertex btn-vertex-outline btn-sm"
+                      onclick="alert('Auto-renew settings updated (Demo).')">
+                      Manage Auto-Renew
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Saved Payment Methods Card -->
+              <div class="col-lg-6">
+                <div class="card-vertex p-4 h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="h5 fw-bold mb-0">Saved Payment Methods</h3>
+                    <span class="badge bg-success"><i class="bi bi-shield-check"></i> PCI-DSS Secure</span>
+                  </div>
+
+                  <div
+                    class="p-3 rounded-3 border border-secondary border-opacity-10 bg-body d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <i class="bi bi-credit-card-2-front fs-3 text-gold"></i>
+                      <div>
+                        <div class="fw-bold">Mastercard ending in 9012</div>
+                        <div class="small text-muted-themed">Expires 08/2028 • Default Payment Method</div>
+                      </div>
+                    </div>
+                    <span class="badge bg-secondary">Default</span>
+                  </div>
+
+                  <div class="small text-secondary-themed mb-4">
+                    All studio payments are encrypted using tokenized 256-bit vault security. Charges appear on bank
+                    statements as <em>VERTEX AERIAL ARTS NYC</em>.
+                  </div>
+
+                  <button class="btn btn-vertex btn-vertex-outline btn-sm"
+                    onclick="alert('Update payment modal triggered (Demo).')">
+                    <i class="bi bi-plus-circle me-1"></i> Add / Replace Card
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Billing & Invoices Table -->
+            <div class="card-vertex p-4">
+              <h3 class="h5 fw-bold mb-3"><i class="bi bi-receipt text-gold me-2"></i>Invoice & Transaction History</h3>
+              <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0 small">
+                  <thead>
+                    <tr class="text-secondary-themed text-uppercase">
+                      <th>Invoice ID</th>
+                      <th>Date</th>
+                      <th>Description</th>
+                      <th>Amount</th>
+                      <th>Payment Method</th>
+                      <th>Status</th>
+                      <th class="text-end">Receipt</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><code>#INV-2026-0815</code></td>
+                      <td>Aug 15, 2026</td>
+                      <td>10-Class Aerial Punch Pass (Intermediate Tier)</td>
+                      <td>$280.00</td>
+                      <td>Mastercard •••• 9012</td>
+                      <td><span class="badge bg-success">Paid</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-vertex-outline py-0 px-2"
+                          onclick="alert('Downloading invoice PDF #INV-2026-0815 (Demo)...')">
+                          <i class="bi bi-download"></i> PDF
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>#INV-2026-0702</code></td>
+                      <td>Jul 02, 2026</td>
+                      <td>LUMIÈRE Showcase Production Registration Fee</td>
+                      <td>$75.00</td>
+                      <td>Mastercard •••• 9012</td>
+                      <td><span class="badge bg-success">Paid</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-vertex-outline py-0 px-2"
+                          onclick="alert('Downloading invoice PDF #INV-2026-0702 (Demo)...')">
+                          <i class="bi bi-download"></i> PDF
+                        </button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td><code>#INV-2026-0520</code></td>
+                      <td>May 20, 2026</td>
+                      <td>5-Class Aerial Foundations Pack</td>
+                      <td>$155.00</td>
+                      <td>Mastercard •••• 9012</td>
+                      <td><span class="badge bg-success">Paid</span></td>
+                      <td class="text-end">
+                        <button class="btn btn-sm btn-vertex-outline py-0 px-2"
+                          onclick="alert('Downloading invoice PDF #INV-2026-0520 (Demo)...')">
+                          <i class="bi bi-download"></i> PDF
+                        </button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ========================================================================
+       MODALS
+       ======================================================================== -->
+
+  <!-- Top Up Credits Modal -->
+  <div class="modal fade" id="topUpModal" tabindex="-1" aria-labelledby="topUpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-card border-secondary border-opacity-25">
+        <div class="modal-header border-bottom border-secondary border-opacity-10">
+          <h5 class="modal-title fw-bold" id="topUpModalLabel"><i
+              class="bi bi-ticket-perforated text-gold me-2"></i>Recharge Class Passes</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="list-group gap-2 mb-4">
+            <label
+              class="list-group-item list-group-item-action bg-body border-secondary border-opacity-25 d-flex justify-content-between align-items-center rounded-3 p-3">
+              <div>
+                <input class="form-check-input me-2" type="radio" name="passOption" checked>
+                <strong>10-Class Aerial Punch Pass</strong>
+                <div class="small text-secondary-themed">Best for consistent 2x/week aerialists</div>
+              </div>
+              <span class="h5 fw-bold mb-0 text-gold">$280</span>
+            </label>
+
+            <label
+              class="list-group-item list-group-item-action bg-body border-secondary border-opacity-25 d-flex justify-content-between align-items-center rounded-3 p-3">
+              <div>
+                <input class="form-check-input me-2" type="radio" name="passOption">
+                <strong>5-Class Flexible Aerial Pack</strong>
+                <div class="small text-secondary-themed">Valid for 60 days across all apparatuses</div>
+              </div>
+              <span class="h5 fw-bold mb-0 text-gold">$155</span>
+            </label>
+
+            <label
+              class="list-group-item list-group-item-action bg-body border-secondary border-opacity-25 d-flex justify-content-between align-items-center rounded-3 p-3">
+              <div>
+                <input class="form-check-input me-2" type="radio" name="passOption">
+                <strong>Unlimited Monthly Flight Pass</strong>
+                <div class="small text-secondary-themed">Unlimited classes + Open Flight labs</div>
+              </div>
+              <span class="h5 fw-bold mb-0 text-gold">$340/mo</span>
+            </label>
+          </div>
+
+          <div class="small text-muted-themed mb-3">
+            <i class="bi bi-shield-check me-1"></i>Charged to Mastercard •••• 9012 on file. Instant pass credit
+            activation.
+          </div>
+
+          <button class="btn btn-vertex btn-vertex-primary w-100" data-bs-dismiss="modal"
+            onclick="alert('Pass purchased successfully! 10 credits added to your account (Demo).'); document.querySelectorAll('.dash-credits-val').forEach(c => c.textContent = parseInt(c.textContent)+10);">
+            Confirm Purchase
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reschedule Modal -->
+  <div class="modal fade" id="rescheduleModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-card border-secondary border-opacity-25">
+        <div class="modal-header border-bottom border-secondary border-opacity-10">
+          <h5 class="modal-title fw-bold"><i class="bi bi-arrow-repeat text-wine me-2"></i>Reschedule Session</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-secondary-themed mb-3">Select a new date and time for your reserved session. No
+            rescheduling fee if changed 12 hours prior.</p>
+          <div class="mb-3">
+            <label class="form-label-vertex">Select Alternative Session</label>
+            <select class="form-control-vertex">
+              <option>Friday, Sep 25 • 6:30 PM (Silks Level 2)</option>
+              <option>Saturday, Sep 26 • 2:00 PM (Silks Level 2)</option>
+              <option>Tuesday, Sep 29 • 6:00 PM (Silks Level 2)</option>
+            </select>
+          </div>
+          <button class="btn btn-vertex btn-vertex-primary w-100" data-bs-dismiss="modal"
+            onclick="alert('Session successfully rescheduled to your new selected slot (Demo).')">
+            Confirm Reschedule
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Assessment Request Modal -->
+  <div class="modal fade" id="assessmentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-card border-secondary border-opacity-25">
+        <div class="modal-header border-bottom border-secondary border-opacity-10">
+          <h5 class="modal-title fw-bold"><i class="bi bi-award text-gold me-2"></i>Request Skill Assessment</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-secondary-themed mb-3">Notify your lead coach that you are ready for a formal syllabus
+            skill evaluation for Level 3 clearance.</p>
+          <div class="mb-3">
+            <label class="form-label-vertex">Target Discipline</label>
+            <select class="form-control-vertex">
+              <option>Aerial Silks (Level 3 Evaluation)</option>
+              <option>Aerial Hoop / Lyra (Level 2 Evaluation)</option>
+              <option>Ground Hand Balance Assessment</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label-vertex">Evaluating Instructor</label>
+            <select class="form-control-vertex">
+              <option>Elena Vance (Director)</option>
+              <option>Julian Mercer</option>
+              <option>Marcus Thorne</option>
+            </select>
+          </div>
+          <button class="btn btn-vertex btn-vertex-primary w-100" data-bs-dismiss="modal"
+            onclick="alert('Skill assessment request sent to your lead coach. They will evaluate your competencies during your next booked session.')">
+            Submit Assessment Request
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" aria-label="Back to Top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- Vendor JS -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+
+  <!-- Master JS -->
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

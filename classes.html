@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classes Directory — VERTEX AERIAL ARTS</title>
+  <meta name="description"
+    content="Explore the complete aerial class directory at Vertex Aerial Arts. Filter by discipline, skill level, and format. Aerial silks, lyra, hammock, trapeze, conditioning.">
+  <meta name="keywords"
+    content="aerial silks classes, aerial hoop, lyra classes, trapeze classes, circus conditioning, circus workshops">
+  <meta property="og:title" content="Classes Directory — VERTEX AERIAL ARTS">
+  <meta property="og:description"
+    content="Small group circus arts and aerial classes led by certified professional aerialists.">
+  <meta property="og:image" content="assets/images/hero/hero-aerial-silks.jpg">
+
+  <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function () {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-vertex" aria-label="Main Navigation">
+      <div class="container-fluid px-lg-5">
+        <a class="navbar-brand navbar-brand-custom" href="index.html">
+          <div class="brand-icon-box"><i class="bi bi-triangle-half"></i></div>
+          <div><span class="brand-title">VERTEX</span><span class="brand-subtitle">AERIAL ARTS</span></div>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 d-lg-none">
+          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
+          <button class="btn btn-vertex-outline btn-vertex-sm" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#vertexMobileNav" aria-controls="vertexMobileNav"><i class="bi bi-list fs-5"></i></button>
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex" id="navbarNavDropdown">
+          <ul class="navbar-nav align-items-center gap-1">
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-link-vertex dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Home
+                <i class="bi bi-chevron-down small ms-1"></i></a>
+              <ul class="dropdown-menu dropdown-menu-vertex">
+                <li><a class="dropdown-item dropdown-item-vertex" href="index.html"><i class="bi bi-film me-2"></i>Home
+                    1 (Cinematic)</a></li>
+                <li><a class="dropdown-item dropdown-item-vertex" href="home-2.html"><i
+                      class="bi bi-layout-split me-2"></i>Home 2 (Editorial)</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link nav-link-vertex active" href="classes.html">Classes</a></li>
+
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="instructors.html">Instructors</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="showcases.html">Showcases</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="studio.html">Studio</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="about.html">About</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="contact.html">Contact</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-vertex" href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div class="d-none d-lg-flex align-items-center gap-2">
+          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme">
+            <i class="bi bi-sun"></i>
+          </button>
+          <a href="signup.html" class="btn-vertex btn-vertex-primary btn-vertex-sm">Sign Up</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Offcanvas -->
+  <div class="offcanvas offcanvas-end offcanvas-vertex" tabindex="-1" id="vertexMobileNav">
+    <div class="offcanvas-header border-bottom border-secondary border-opacity-10 py-3">
+      <div class="d-flex align-items-center gap-2">
+        <div class="brand-icon-box" style="width: 32px; height: 32px; font-size: 1rem;"><i
+            class="bi bi-triangle-half"></i></div>
+        <span class="brand-title fs-6">VERTEX AERIAL</span>
+      </div>
+      <button type="button" class="btn-close-custom" data-bs-dismiss="offcanvas"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column justify-content-between p-4">
+      <div>
+        <div class="accordion accordion-flush" id="mobileMenuAccordionClasses">
+          <div class="border-bottom border-secondary border-opacity-10 py-2">
+            <div class="d-flex justify-content-between align-items-center" data-bs-toggle="collapse"
+              data-bs-target="#mobSubHomeCls" role="button">
+              <span class="mobile-nav-link border-0 p-0">Home</span><i class="bi bi-chevron-down small text-muted"></i>
+            </div>
+            <div id="mobSubHomeCls" class="collapse" data-bs-parent="#mobileMenuAccordionClasses">
+              <ul class="mobile-sub-menu">
+                <li><a class="mobile-sub-link" href="index.html">Home 1 (Cinematic)</a></li>
+                <li><a class="mobile-sub-link" href="home-2.html">Home 2 (Editorial)</a></li>
+              </ul>
+            </div>
+          </div>
+          <a class="mobile-nav-link active" href="classes.html">Classes</a>
+          <a class="mobile-nav-link" href="instructors.html">Instructors</a>
+          <a class="mobile-nav-link" href="showcases.html">Showcases</a>
+          <a class="mobile-nav-link" href="studio.html">Studio Space</a>
+          <a class="mobile-nav-link" href="about.html">About Vertex</a>
+          <a class="mobile-nav-link" href="contact.html">Contact & Location</a>
+          <a class="mobile-nav-link" href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+      <div class="pt-4 border-top border-secondary border-opacity-10">
+        <a href="signup.html" class="btn-vertex btn-vertex-primary w-100 text-center">Sign Up</a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="section-padding-sm section-darker border-bottom border-secondary border-opacity-10 text-center">
+      <div class="container-fluid px-lg-5">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8 text-center">
+            <div class="eyebrow mx-auto">Studio Schedule</div>
+            <h1 class="display-4 fw-bold mb-3 text-center">All Classes Directory</h1>
+            <p class="lead text-secondary-themed mb-4 mx-auto text-center" style="max-width: 680px;">
+              Filter by apparatus discipline, training level, or format. Every session is strictly capped at 6 students
+              to ensure individual coaching and safe rigging oversight.
+            </p>
+            <div class="d-flex justify-content-center">
+              <a href="signup.html" class="btn-vertex btn-vertex-primary">
+                <i class="bi bi-lightning-charge"></i> Join a Class
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter System & Cards -->
+    <section class="section-padding">
+      <div class="container-fluid px-lg-5" id="classDirectoryFilters">
+
+        <!-- Multi-criteria Filter Controls -->
+        <div class="p-4 rounded-3 mb-5 border border-secondary border-opacity-10 bg-body">
+          <!-- Row 1: Discipline -->
+          <div class="mb-3">
+            <div class="small fw-bold text-uppercase text-muted-themed mb-2">Discipline:</div>
+            <div class="filter-bar mb-0">
+              <button class="filter-btn active" data-filter-discipline="all">All Disciplines</button>
+              <button class="filter-btn" data-filter-discipline="silks">Aerial Silks</button>
+              <button class="filter-btn" data-filter-discipline="lyra">Aerial Hoop (Lyra)</button>
+              <button class="filter-btn" data-filter-discipline="hammock">Aerial Hammock</button>
+              <button class="filter-btn" data-filter-discipline="trapeze">Static Trapeze</button>
+              <button class="filter-btn" data-filter-discipline="circus">Circus Fundamentals</button>
+              <button class="filter-btn" data-filter-discipline="conditioning">Conditioning</button>
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <!-- Row 2: Level -->
+            <div class="col-lg-7">
+              <div class="small fw-bold text-uppercase text-muted-themed mb-2">Skill Level:</div>
+              <div class="filter-bar mb-0">
+                <button class="filter-btn active" data-filter-level="all">All Levels</button>
+                <button class="filter-btn" data-filter-level="beginner">Beginner</button>
+                <button class="filter-btn" data-filter-level="intermediate">Intermediate</button>
+                <button class="filter-btn" data-filter-level="advanced">Advanced</button>
+                <button class="filter-btn" data-filter-level="open">Open Level</button>
+              </div>
+            </div>
+
+            <!-- Row 3: Format -->
+            <div class="col-lg-5">
+              <div class="small fw-bold text-uppercase text-muted-themed mb-2">Format:</div>
+              <div class="filter-bar mb-0">
+                <button class="filter-btn active" data-filter-format="all">All Formats</button>
+                <button class="filter-btn" data-filter-format="group">Group</button>
+                <button class="filter-btn" data-filter-format="private">Private</button>
+                <button class="filter-btn" data-filter-format="workshop">Workshop</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Class Cards Grid -->
+        <div class="row g-4 justify-content-center" id="classGrid">
+
+          <!-- Card 1: Silks 1 -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="silks" data-level="beginner"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Silks Foundations">
+                <span class="class-badge-discipline">Silks</span>
+                <span class="class-badge-level">Beginner</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $35 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Silks Level 1: Foundations & Climbs</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  French climbs, Russian climbs, footlocks, wrist wraps, and floor-assisted inversions. Perfect for
+                  beginners.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Silks Level 1">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Silks 2 -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="silks" data-level="intermediate"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Silks Sequences">
+                <span class="class-badge-discipline">Silks</span>
+                <span class="class-badge-level">Intermediate</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $35 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Silks Level 2: Sequences, Wraps & Drops</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Aerial inversions, hip keys, s-wraps, catchers wrap transitions, and controlled 360° rotational
+                  roll-downs.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Silks Level 2">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Silks 3 -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="silks" data-level="advanced"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Silks Choreography">
+                <span class="class-badge-discipline">Silks</span>
+                <span class="class-badge-level">Advanced</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 90 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $40 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Silks Level 3: Dynamic Choreography</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  High-speed dynamic releases, complex belays, dive drops, and stage musicality for showcase performers.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Silks Level 3">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Lyra 1 -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="lyra" data-level="beginner"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/aerial-hoop/lyra-pose.jpg" alt="Lyra Foundations">
+                <span class="class-badge-discipline">Lyra</span>
+                <span class="class-badge-level">Beginner</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $35 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Lyra Level 1: Hoop Mounts & Poses</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Learn double knee hangs, birds nest, amazon pose, Delilah mounts, and safe single/double point hoop
+                  etiquette.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Lyra Level 1">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5: Lyra Dynamics -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="lyra" data-level="intermediate"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/aerial-hoop/hoop-hero.jpg" alt="Lyra Dynamics">
+                <span class="class-badge-discipline">Lyra</span>
+                <span class="class-badge-level">Intermediate</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $35 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Lyra Dynamics: Spins & Top Bar Craft</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  High-speed rotational spin management, top-bar balances, mill wheels, and seamless fluid floor-to-ring
+                  sequences.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Lyra Dynamics">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Hammock Flow -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="hammock" data-level="open"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/hammock/hammock-hero.jpg" alt="Hammock Flow">
+                <span class="class-badge-discipline">Hammock</span>
+                <span class="class-badge-level">Open Level</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $32 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Aerial Hammock: Flow & Suspended Shapes</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Gentle yet athletic sling loops, zero-compression spine inversions, and dance-based aerial
+                  combinations.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Hammock Flow">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 7: Static Trapeze -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="trapeze" data-level="beginner"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/trapeze/trapeze-hero.jpg" alt="Static Trapeze">
+                <span class="class-badge-discipline">Trapeze</span>
+                <span class="class-badge-level">Beginner</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (6)</span>
+                  <span><i class="bi bi-tag"></i> $35 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Static Trapeze: Foundations & Bar Craft</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Bar mounts, sitting balance, candlesticks, knee hangs, and ropes climbs under safe apparatus rigging.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Static Trapeze">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 8: Circus Fundamentals -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="circus" data-level="open" data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/circus/circus-hero.jpg" alt="Circus Fundamentals">
+                <span class="class-badge-discipline">Circus</span>
+                <span class="class-badge-level">Open Level</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 75 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (8)</span>
+                  <span><i class="bi bi-tag"></i> $30 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Circus Fundamentals & Handstand Balance</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Acrobatic tumbling, hand balancing cane progressions, partner coordination, and ground circus
+                  mobility.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Circus Fundamentals">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 9: Conditioning -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="conditioning" data-level="open"
+            data-format="group">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/circus/conditioning-hero.jpg" alt="Aerial Conditioning">
+                <span class="class-badge-discipline">Conditioning</span>
+                <span class="class-badge-level">Open Level</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 60 Mins</span>
+                  <span><i class="bi bi-people"></i> Group (10)</span>
+                  <span><i class="bi bi-tag"></i> $25 / Drop-in</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Aerial Conditioning, Grip & Active Mobility</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Targeted inversion pull-ups, core hollow body drills, forearm grip stamina, and shoulder prehab
+                  routines.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Aerial Conditioning">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 10: Private Coaching -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="silks" data-level="open"
+            data-format="private">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Private Coaching">
+                <span class="class-badge-discipline">Silks / Lyra</span>
+                <span class="class-badge-level">Private 1-on-1</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 60 Mins</span>
+                  <span><i class="bi bi-person"></i> Private (1)</span>
+                  <span><i class="bi bi-tag"></i> $95 / Session</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Private Coaching: Personalized Aerial Mastery</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Dedicated 1-on-1 focus tailored specifically to your goals, act creation, audition prep, or overcoming
+                  plateau moves.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Private Coaching">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 11: Dynamic Drops Masterclass (Workshop) -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="silks" data-level="advanced"
+            data-format="workshop">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/hero/hero-aerial-silks.jpg" alt="Drops Masterclass">
+                <span class="class-badge-discipline">Silks</span>
+                <span class="class-badge-level">Advanced Workshop</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 3 Hours</span>
+                  <span><i class="bi bi-lightning"></i> Workshop</span>
+                  <span><i class="bi bi-tag"></i> $85 Workshop Pass</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Dynamic Drops & Rotational Slack Masterclass</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Intensive 3-hour deep dive into high-altitude rotational mechanics, belay catches, and drop recovery
+                  timing.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Drops Masterclass">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 12: Choreography Lab (Workshop) -->
+          <div class="col-md-6 col-lg-4 class-card-item" data-discipline="lyra" data-level="intermediate"
+            data-format="workshop">
+            <div class="card-vertex">
+              <div class="class-img-wrapper">
+                <img src="assets/images/aerial-hoop/hoop-hero.jpg" alt="Choreography Lab">
+                <span class="class-badge-discipline">Lyra / Silks</span>
+                <span class="class-badge-level">Inter / Adv Workshop</span>
+              </div>
+              <div class="class-card-body">
+                <div class="class-meta">
+                  <span><i class="bi bi-clock"></i> 2.5 Hours</span>
+                  <span><i class="bi bi-stars"></i> Workshop</span>
+                  <span><i class="bi bi-tag"></i> $75 Workshop Pass</span>
+                </div>
+                <h3 class="h5 mb-2"><a href="class-details.html">Stage Lab: Act Creation & Musical Phrasing</a></h3>
+                <p class="small text-secondary-themed mb-4">
+                  Transform raw technical apparatus skills into an emotionally gripping 3-minute stage act with
+                  theatrical feedback.
+                </p>
+                <div class="class-card-footer">
+                  <a href="class-details.html" class="btn btn-vertex-outline btn-vertex-sm">Details</a>
+                  <button class="btn-vertex btn-vertex-primary btn-vertex-sm" data-bs-toggle="modal"
+                    data-bs-target="#bookingModal" data-class-name="Stage Lab Workshop">
+                    Book Spot
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Empty State (Shown via JS if 0 match) -->
+        <div id="classEmptyState" class="d-none text-center py-5">
+          <div class="display-6 text-muted mb-3"><i class="bi bi-funnel"></i></div>
+          <h3 class="h4">No classes match your active filter criteria</h3>
+          <p class="text-secondary-themed mb-4">Try clearing one of the filters above to see more studio sessions.</p>
+          <button class="btn-vertex btn-vertex-outline" onclick="location.reload()">Reset All Filters</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Levels Section Anchor -->
+    <section class="section-padding section-darker" id="levels">
+      <div class="container-fluid px-lg-5">
+        <div class="row section-header text-center justify-content-center">
+          <div class="col-lg-7">
+            <div class="eyebrow eyebrow-center">Progression Guide</div>
+            <h2 class="section-title">Understanding Training Levels</h2>
+            <p class="section-subtitle mx-auto">
+              Not sure which class fits your current fitness? Here is how our coaches categorize prerequisites and
+              technical expectations.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-3">
+            <div class="level-card">
+              <div class="level-number">L1</div>
+              <h3 class="h5 mb-2">Beginner</h3>
+              <p class="small text-secondary-themed mb-0">No experience needed. Builds basic climbing, knot wraps, and
+                core strength safely from floor height.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="level-card">
+              <div class="level-number">L2</div>
+              <h3 class="h5 mb-2">Intermediate</h3>
+              <p class="small text-secondary-themed mb-0">Requires clean aerial inverts and double footlocks. Introduces
+                multi-step routines and dynamic spins.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="level-card">
+              <div class="level-number">L3</div>
+              <h3 class="h5 mb-2">Advanced</h3>
+              <p class="small text-secondary-themed mb-0">For experienced aerialists. High drops, release moves, complex
+                belays, and act choreography.</p>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <div class="level-card">
+              <div class="level-number">OL</div>
+              <h3 class="h5 mb-2">Open Level</h3>
+              <p class="small text-secondary-themed mb-0">Suitable for all backgrounds with tiered progressions.
+                Conditioning, mobility, and fundamental movement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-vertex">
+    <div class="container-fluid px-lg-5">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="brand-icon-box"><i class="bi bi-triangle-half"></i></div>
+            <div><span class="brand-title">VERTEX</span><span class="brand-subtitle">AERIAL ARTS</span></div>
+          </div>
+          <p class="text-secondary-themed mb-4 pe-lg-4">
+            A premier circus arts and aerial movement studio dedicated to artistic expression, athletic rigor, and
+            performance excellence. Defy gravity. Find your movement.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" class="social-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-btn" aria-label="Vimeo"><i class="bi bi-vimeo"></i></a>
+          </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-heading">Disciplines</h4>
+          <ul class="footer-links">
+            <li><a href="aerial-silks.html">Aerial Silks</a></li>
+            <li><a href="aerial-hoop.html">Aerial Hoop (Lyra)</a></li>
+            <li><a href="aerial-hammock.html">Aerial Hammock</a></li>
+            <li><a href="trapeze.html">Static Trapeze</a></li>
+            <li><a href="circus-fundamentals.html">Circus Fundamentals</a></li>
+            <li><a href="conditioning.html">Conditioning & Flexibility</a></li>
+          </ul>
+        </div>
+
+        <div class="col-sm-6 col-lg-2">
+          <h4 class="footer-heading">Studio & Academy</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Vertex</a></li>
+            <li><a href="instructors.html">Instructors Faculty</a></li>
+            <li><a href="showcases.html">Showcase Archive</a></li>
+            <li><a href="studio.html">Rigging & Facility</a></li>
+            <li><a href="contact.html">Contact & Location</a></li>
+            <li><a href="documentation/index.html">Template Documentation</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4">
+          <h4 class="footer-heading">Studio Contact</h4>
+          <p class="text-secondary-themed mb-2"><i class="bi bi-geo-alt text-wine me-2"></i> 440 Studio Way, Loft
+            District, CA 90210</p>
+          <p class="text-secondary-themed mb-2"><i class="bi bi-envelope text-wine me-2"></i> info@vertexaerialarts.demo
+          </p>
+          <p class="text-secondary-themed mb-3"><i class="bi bi-telephone text-wine me-2"></i> (555) 392-8374</p>
+          <div class="small text-muted-themed mb-3">Mon – Fri: 8am – 9:30pm | Sat – Sun: 9am – 6pm</div>
+          <form class="vertex-newsletter-form">
+            <div class="input-group">
+              <input type="email" class="form-control form-control-vertex" placeholder="Your email for updates..."
+                required>
+              <button class="btn btn-vertex-primary btn-vertex-sm" type="submit">Join</button>
+            </div>
+          </form>
+          <div class="newsletter-status mt-2 d-none"></div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 Vertex Aerial Arts. All rights reserved. Demo website template.</div>
+        <div class="d-flex gap-3">
+          <a href="about.html" class="text-muted-themed">Privacy Policy</a>
+          <a href="about.html" class="text-muted-themed">Terms & Safety Waiver</a>
+          <a href="404.html" class="text-muted-themed">404 Error</a>
+          <a href="coming-soon.html" class="text-muted-themed">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal fade" id="bookingModal" tabindex="-1" aria-labelledby="bookingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content"
+        style="background-color: var(--modal-bg); border: 1px solid var(--border-color); color: var(--text-primary);">
+        <div class="modal-header border-bottom border-secondary border-opacity-10">
+          <h5 class="modal-title font-heading fw-bold" id="bookingModalLabel"><i
+              class="bi bi-calendar-plus text-wine me-2"></i>Book an Aerial Class</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"
+            style="filter: invert(var(--bs-theme-invert, 1));"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div id="bookingModalStatus" class="d-none mb-3"></div>
+          <form id="bookingModalForm">
+            <div class="mb-3">
+              <label for="modalName" class="form-label-vertex">Full Name</label>
+              <input type="text" class="form-control form-control-vertex" id="modalName" name="modalName"
+                placeholder="Your full name" required>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="modalEmail" class="form-label-vertex">Email Address</label>
+                <input type="email" class="form-control form-control-vertex" id="modalEmail" name="modalEmail"
+                  placeholder="name@example.com" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="modalPhone" class="form-label-vertex">Phone Number</label>
+                <input type="tel" class="form-control form-control-vertex" id="modalPhone" name="modalPhone"
+                  placeholder="(555) 000-0000" required>
+              </div>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-sm-6">
+                <label for="modalDisciplineSelect" class="form-label-vertex">Discipline</label>
+                <select class="form-select form-select-vertex" id="modalDisciplineSelect" name="modalDiscipline"
+                  required>
+                  <option value="" selected disabled>Select Apparatus</option>
+                  <option value="Silks Level 1">Aerial Silks: Foundations</option>
+                  <option value="Silks Level 2">Aerial Silks: Sequences & Drops</option>
+                  <option value="Silks Level 3">Aerial Silks: Choreography</option>
+                  <option value="Lyra Level 1">Aerial Hoop: Mounts & Poses</option>
+                  <option value="Lyra Dynamics">Aerial Hoop: Spins & Flow</option>
+                  <option value="Hammock Flow">Aerial Hammock: Flow</option>
+                  <option value="Static Trapeze">Static Trapeze: Balance</option>
+                  <option value="Circus Fundamentals">Circus Fundamentals</option>
+                  <option value="Aerial Conditioning">Conditioning & Flexibility</option>
+                  <option value="Private Coaching">Private Coaching</option>
+                  <option value="Drops Masterclass">Dynamic Drops Workshop</option>
+                  <option value="Stage Lab Workshop">Stage Lab Workshop</option>
+                </select>
+              </div>
+              <div class="col-sm-6">
+                <label for="modalLevelSelect" class="form-label-vertex">Experience Level</label>
+                <select class="form-select form-select-vertex" id="modalLevelSelect" name="modalLevel" required>
+                  <option value="Beginner">Beginner (First time)</option>
+                  <option value="Intermediate">Intermediate (1+ years)</option>
+                  <option value="Advanced">Advanced / Performer</option>
+                </select>
+              </div>
+            </div>
+            <div class="small text-muted-themed mb-4"><i class="bi bi-info-circle me-1"></i> Class sizes are strictly
+              capped at 6 students. Safe apparatus placement confirmed upon booking.</div>
+            <button type="submit" class="btn-vertex btn-vertex-primary w-100">Confirm Class Booking</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button class="back-to-top" aria-label="Back to Top"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

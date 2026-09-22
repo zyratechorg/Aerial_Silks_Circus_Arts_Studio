@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — VERTEX AERIAL ARTS</title>
+  <meta name="description" content="Register a new student profile with Vertex Aerial Arts.">
+  
+  <!-- Immediate Direction & Theme Script to prevent flash -->
+  <script>
+    (function() {
+      const theme = localStorage.getItem('vertex-theme') || 'dark';
+      document.documentElement.setAttribute('data-bs-theme', theme);
+      const dir = localStorage.getItem('vertex-direction') || 'ltr';
+      document.documentElement.setAttribute('dir', dir);
+    })();
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+  <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <script>
+    if (localStorage.getItem('vertex-direction') === 'rtl') {
+      document.getElementById('bootstrapCss').setAttribute('href', 'assets/css/bootstrap.rtl.min.css');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/bootstrap-icons.min.css">
+  
+  <!-- Master Stylesheet & RTL -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+</head>
+<body class="d-flex flex-column min-vh-100 justify-content-center align-items-center position-relative py-5">
+
+  <!-- Top Right Corner Controls (RTL + Theme) -->
+  <div class="position-absolute top-0 end-0 p-3 p-md-4 d-flex align-items-center gap-2 z-3">
+    <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+    <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
+  </div>
+
+  <!-- Signup Main -->
+  <main class="w-100 my-auto">
+    <div class="container d-flex justify-content-center">
+      <div class="auth-card w-100" style="max-width: 480px;">
+        <div class="form-vertex p-4 p-sm-5">
+          
+          <!-- Top Center Brand Name Inside Box -->
+          <div class="text-center mb-4">
+            <a class="navbar-brand navbar-brand-custom d-inline-flex align-items-center justify-content-center gap-2 mb-3" href="index.html">
+              <div class="brand-icon-box"><i class="bi bi-triangle-half"></i></div>
+              <div class="text-start"><span class="brand-title fs-5">VERTEX</span><span class="brand-subtitle" style="font-size: 0.6rem;">AERIAL ARTS</span></div>
+            </a>
+            <h1 class="h3 fw-bold mb-1">Create Student Profile</h1>
+            <p class="small text-secondary-themed mb-0">Join Vertex to reserve aerial stations and class drop-ins.</p>
+          </div>
+
+          <!-- Alert Status Box -->
+          <div id="signupFormStatus" class="d-none mb-3"></div>
+
+          <form id="vertexSignupForm" novalidate>
+            <!-- Field 1: Full Name (Separate Line) -->
+            <div class="mb-3">
+              <label for="signupName" class="form-label-vertex">Full Name *</label>
+              <input type="text" class="form-control-vertex" id="signupName" name="fullName" placeholder="Sarah Connor" required>
+              <div class="invalid-feedback-custom">Please enter your full name.</div>
+            </div>
+
+            <!-- Field 2: Email Address (Separate Line) -->
+            <div class="mb-3">
+              <label for="signupEmail" class="form-label-vertex">Email Address *</label>
+              <input type="email" class="form-control-vertex" id="signupEmail" name="email" placeholder="sarah@example.com" required>
+              <div class="invalid-feedback-custom">Please enter a valid email.</div>
+            </div>
+
+            <!-- Field 3: Phone Number (Separate Line) -->
+            <div class="mb-3">
+              <label for="signupPhone" class="form-label-vertex">Phone Number *</label>
+              <input type="tel" class="form-control-vertex" id="signupPhone" name="phone" placeholder="(555) 000-0000" required>
+              <div class="invalid-feedback-custom">Please provide a phone number.</div>
+            </div>
+
+            <!-- Field 4: Password (Separate Line) -->
+            <div class="mb-3">
+              <label for="signupPassword" class="form-label-vertex">Password *</label>
+              <div class="password-input-group">
+                <input type="password" class="form-control-vertex" id="signupPassword" name="password" placeholder="••••••••" required>
+                <button type="button" class="password-toggle-btn" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="invalid-feedback-custom">Must be at least 6 characters.</div>
+            </div>
+
+            <!-- Field 5: Confirm Password (Separate Line) -->
+            <div class="mb-3">
+              <label for="signupConfirmPassword" class="form-label-vertex">Confirm Password *</label>
+              <div class="password-input-group">
+                <input type="password" class="form-control-vertex" id="signupConfirmPassword" name="confirmPassword" placeholder="••••••••" required>
+                <button type="button" class="password-toggle-btn" aria-label="Show password"><i class="bi bi-eye"></i></button>
+              </div>
+              <div class="invalid-feedback-custom">Passwords must match.</div>
+            </div>
+
+            <div class="form-check mb-4">
+              <input class="form-check-input" type="checkbox" id="agreeTerms" name="agreeTerms" required>
+              <label class="form-check-label small text-secondary-themed" for="agreeTerms">
+                I agree to the <a href="about.html" class="text-wine">Studio Terms</a> and safety requirements.
+              </label>
+              <div class="invalid-feedback-custom">You must agree to continue.</div>
+            </div>
+
+            <button type="submit" class="btn-vertex btn-vertex-primary w-100 mb-3">
+              <i class="bi bi-check2-circle me-1"></i> Create Account
+            </button>
+
+            <div class="text-center small text-secondary-themed">
+              Already have an account? <a href="login.html" class="text-wine fw-bold">Login Here</a>
+            </div>
+
+            <!-- Original Google & Apple Social Sign-up Buttons at Bottom -->
+            <div class="text-center my-4">
+              <div class="position-relative">
+                <hr class="border-secondary border-opacity-10">
+                <span class="position-absolute top-50 start-50 translate-middle px-3 bg-body small text-muted-themed">Or register with</span>
+              </div>
+            </div>
+
+            <div class="row g-2">
+              <div class="col-6">
+                <button type="button" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2 py-2 btn-social-auth">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" style="width: 20px; height: 20px; flex-shrink: 0;">
+                    <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+                    <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+                    <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+                    <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+                  </svg>
+                  <span class="fw-semibold small">Google</span>
+                </button>
+              </div>
+              <div class="col-6">
+                <button type="button" class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2 py-2 btn-social-auth">
+                  <i class="bi bi-apple" style="font-size: 20px; line-height: 1; flex-shrink: 0;"></i>
+                  <span class="fw-semibold small">Apple</span>
+                </button>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

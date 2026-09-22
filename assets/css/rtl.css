@@ -1,0 +1,194 @@
+/**
+ * VERTEX AERIAL ARTS — Right-To-Left (RTL) Layout Compatibility Stylesheet
+ * Supports Arabic, Hebrew, and other RTL languages.
+ * Complements bootstrap.rtl.min.css for custom Vertex design tokens and components.
+ */
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+/* 1. Typography Fallbacks for RTL Scripts */
+[dir="rtl"] body {
+  font-family: 'Segoe UI', Tahoma, 'Cairo', 'Amiri', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: 0 !important;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6,
+[dir="rtl"] .brand-title,
+[dir="rtl"] .eyebrow,
+[dir="rtl"] .nav-link-vertex,
+[dir="rtl"] .btn-vertex {
+  letter-spacing: 0 !important;
+}
+
+/* 2. Text Alignment Overrides */
+[dir="rtl"] .text-center {
+  text-align: center !important;
+}
+
+[dir="rtl"] .text-start {
+  text-align: right !important;
+}
+
+[dir="rtl"] .text-end {
+  text-align: left !important;
+}
+
+/* 3. Directional Icon Flipping */
+[dir="rtl"] .bi-arrow-right,
+[dir="rtl"] .bi-arrow-right-circle,
+[dir="rtl"] .bi-arrow-right-short,
+[dir="rtl"] .bi-chevron-right,
+[dir="rtl"] .bi-box-arrow-up-right,
+[dir="rtl"] .bi-arrow-up-right {
+  transform: scaleX(-1);
+  display: inline-block;
+}
+
+[dir="rtl"] .bi-arrow-left,
+[dir="rtl"] .bi-chevron-left {
+  transform: scaleX(-1);
+  display: inline-block;
+}
+
+/* 4. Navbar & Navigation */
+[dir="rtl"] .navbar-brand {
+  margin-right: 0;
+  margin-left: 1.5rem;
+}
+
+[dir="rtl"] .dropdown-menu-vertex {
+  text-align: right;
+}
+
+[dir="rtl"] .dropdown-menu-vertex .dropdown-item i {
+  margin-right: 0 !important;
+  margin-left: 0.75rem !important;
+}
+
+/* 5. Mobile Offcanvas Navigation */
+[dir="rtl"] .offcanvas-vertex {
+  border-left: none;
+  border-right: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .mobile-sub-menu {
+  padding-left: 0;
+  padding-right: 1.25rem;
+  border-left: none;
+  border-right: 2px solid var(--accent-wine);
+}
+
+/* 6. Form Controls & Inputs */
+[dir="rtl"] .form-control,
+[dir="rtl"] .form-select {
+  text-align: right;
+}
+
+[dir="rtl"] .password-toggle-btn {
+  right: auto !important;
+  left: 14px !important;
+}
+
+[dir="rtl"] .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
+  margin-right: -1px;
+  margin-left: 0;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-top-left-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+[dir="rtl"] .input-group > :not(:last-child):not(.dropdown-toggle):not(.dropdown-menu):not(.form-floating) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+/* 7. Class Cards, Badges & Overlays */
+[dir="rtl"] .badge-apparatus,
+[dir="rtl"] .class-badge {
+  left: auto;
+  right: 1rem;
+}
+
+[dir="rtl"] .class-meta-item i,
+[dir="rtl"] .detail-meta-item i {
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+
+/* 8. Hero Quick Stats & Dividers */
+[dir="rtl"] .hero-cinematic .border-end {
+  border-right: none !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+[dir="rtl"] .border-end {
+  border-right: none !important;
+  border-left: 1px solid var(--border-color) !important;
+}
+
+/* 9. Accordion Syllabus */
+[dir="rtl"] .accordion-button::after {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .accordion-button {
+  text-align: right;
+}
+
+/* 10. Filter Bars */
+[dir="rtl"] .filter-bar {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+/* 11. Modal Header */
+[dir="rtl"] .modal-header .btn-close {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* 12. Floating & Split Hero Cards */
+[dir="rtl"] .floating-stat-card {
+  right: auto;
+  left: 20px;
+}
+
+/* 13. Dashboard Sidebar RTL */
+[dir="rtl"] .dashboard-sidebar {
+  border-right: none;
+  border-left: 1px solid var(--border-color);
+}
+
+[dir="rtl"] .dash-side-nav .nav-link {
+  text-align: right;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .dash-side-nav .nav-link i {
+  margin-right: 0 !important;
+  margin-left: 0.5rem !important;
+}
+
+@media (max-width: 1024.98px) {
+  [dir="rtl"] .dashboard-sidebar {
+    left: auto;
+    right: 0;
+    transform: translateX(100%);
+  }
+  [dir="rtl"] .dashboard-sidebar.show {
+    transform: translateX(0);
+  }
+}
