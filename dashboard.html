@@ -19,10 +19,8 @@
       document.documentElement.setAttribute('dir', dir);
     })();
   </script>
-
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ad1743'><path d='M12 2L2 22h20L12 2zm0 4.5l6.5 13.5h-13L12 6.5z'/></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23ad1743'/%3E%3Cstop offset='100%25' stop-color='%234f1542'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='url(%23g)'/%3E%3Cg transform='translate(6,6) scale(1.25)' fill='%23ffffff'%3E%3Cpath d='M8.065 2.016A.13.13 0 0 0 8.002 2v11.983l6.856.017a.12.12 0 0 0 .066-.017.2.2 0 0 0 .054-.06.18.18 0 0 0-.002-.183L8.12 2.073a.15.15 0 0 0-.054-.057zm-1.043-.45a1.13 1.13 0 0 1 1.96 0l6.856 11.667c.458.778-.091 1.767-.98 1.767H1.146c-.889 0-1.437-.99-.98-1.767z'/%3E%3C/g%3E%3C/svg%3E">
 
   <!-- Vendor CSS -->
   <link id="bootstrapCss" rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -148,10 +146,10 @@
         <!-- Student Profile Overview Bar -->
         <div class="dashboard-user-bar">
           <div class="row align-items-center g-4">
-            <div class="col-lg-7 d-flex align-items-center gap-3">
+            <div class="col-lg-7 d-flex flex-column flex-sm-row align-items-start align-items-sm-center gap-3">
               <img src="assets/images/instructors/elena-vance.jpg" alt="Maya Lin profile photo"
-                class="dashboard-avatar shadow-sm">
-              <div>
+                class="dashboard-avatar shadow-sm flex-shrink-0">
+              <div class="w-100">
                 <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
                   <h1 class="h4 fw-bold mb-0">Maya Lin</h1>
                   <span class="badge bg-danger text-uppercase fs-xs">Level 2 Silks</span>
@@ -159,23 +157,25 @@
                   <span class="badge bg-success text-uppercase fs-xs"><i class="bi bi-shield-check"></i> Rigging
                     Verified</span>
                 </div>
-                <div class="small text-secondary-themed">
-                  <span><strong>Student ID:</strong> #VTX-8824</span> •
-                  <span><strong>Primary Coach:</strong> Elena Vance</span> •
+                <div class="small text-secondary-themed d-flex flex-wrap align-items-center gap-2 mt-1">
+                  <span><strong>Student ID:</strong> #VTX-8824</span>
+                  <span class="d-none d-sm-inline">•</span>
+                  <span><strong>Primary Coach:</strong> Elena Vance</span>
+                  <span class="d-none d-sm-inline">•</span>
                   <span><strong>Membership:</strong> 10-Class Aerial Punch Pass</span>
                 </div>
               </div>
             </div>
 
-            <div class="col-lg-5 text-lg-end">
+            <div class="col-lg-5 text-start text-lg-end">
               <div
-                class="d-inline-flex align-items-center gap-3 bg-body p-2 px-3 rounded-pill border border-secondary border-opacity-10">
+                class="d-inline-flex align-items-center justify-content-between gap-3 bg-body p-2 px-3 rounded-pill border border-secondary border-opacity-10 w-100 w-sm-auto">
                 <div class="text-start">
                   <div class="small text-muted-themed">Available Balance</div>
                   <div class="h5 fw-bold mb-0 text-gold"><span class="dash-credits-val">8</span> Class Credits</div>
                 </div>
                 <button data-bs-target="#topUpModal" data-bs-toggle="modal"
-                  class="btn btn-vertex btn-vertex-primary btn-vertex-sm">
+                  class="btn btn-vertex btn-vertex-primary btn-vertex-sm flex-shrink-0">
                   <i class="bi bi-plus-circle"></i> Top Up
                 </button>
               </div>
@@ -310,7 +310,7 @@
               </div>
 
               <!-- Session 3: Rehearsal -->
-              <div class="col-lg-6">
+              <div class="col-lg-6 offset-lg-3">
                 <div class="session-booked-card border-wine">
                   <div class="d-flex justify-content-between align-items-start mb-2">
                     <div>
@@ -402,7 +402,7 @@
             <div class="row g-3" id="availableSlotsGrid">
 
               <!-- Slot 1: Level 2 Silks -->
-              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-2">
+              <div class="col-12 col-xl-4 dash-slot-item" data-level="level-2">
                 <div class="slot-card">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-danger text-uppercase">Level 2</span>
@@ -422,7 +422,7 @@
               </div>
 
               <!-- Slot 2: Level 1 Lyra -->
-              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-1">
+              <div class="col-12 col-xl-4 dash-slot-item" data-level="level-1">
                 <div class="slot-card">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-secondary text-uppercase">Level 1</span>
@@ -442,7 +442,7 @@
               </div>
 
               <!-- Slot 3: Level 2 Hammock -->
-              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-2">
+              <div class="col-12 col-xl-4 dash-slot-item" data-level="level-2">
                 <div class="slot-card">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-danger text-uppercase">Level 2</span>
@@ -462,7 +462,7 @@
               </div>
 
               <!-- Slot 4: Open Flight Lab -->
-              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="open">
+              <div class="col-12 col-xl-4 dash-slot-item" data-level="open">
                 <div class="slot-card">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-dark border border-secondary text-uppercase">Open Gym</span>
@@ -482,7 +482,7 @@
               </div>
 
               <!-- Slot 5: Level 3 Advanced -->
-              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-3">
+              <div class="col-12 col-xl-4 dash-slot-item" data-level="level-3">
                 <div class="slot-card border-opacity-25 border-warning">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-warning text-dark text-uppercase">Level 3 Advanced</span>
@@ -503,7 +503,7 @@
               </div>
 
               <!-- Slot 6: Level 1 Fundamentals -->
-              <div class="col-md-6 col-xl-4 dash-slot-item" data-level="level-1">
+              <div class="col-12 col-xl-4 dash-slot-item" data-level="level-1">
                 <div class="slot-card">
                   <div class="d-flex justify-content-between align-items-center mb-2">
                     <span class="badge bg-secondary text-uppercase">Level 1</span>
