@@ -267,6 +267,18 @@ a.text-wine:hover,
   transform: translateY(-2px);
 }
 
+[data-bs-theme="light"] .btn-vertex-outline {
+  background: #ffffff;
+  color: #0b111e;
+  border: 1.5px solid rgba(11, 17, 30, 0.28);
+}
+
+[data-bs-theme="light"] .btn-vertex-outline:hover {
+  background: #0b111e;
+  color: #ffffff;
+  border-color: #0b111e;
+}
+
 .btn-vertex-gold {
   background: linear-gradient(135deg, var(--accent-gold), #b88d4d);
   color: #0a0d13;
@@ -587,6 +599,7 @@ header {
   align-items: center;
   overflow: hidden;
   background-color: #06080b;
+  transition: background-color var(--transition-normal);
 }
 
 .hero-cinematic-bg {
@@ -600,7 +613,7 @@ header {
   opacity: 0.85;
   filter: contrast(1.06) brightness(0.95);
   transform: scale(1.02);
-  transition: transform 10s ease-out;
+  transition: transform 10s ease-out, opacity var(--transition-normal), filter var(--transition-normal);
 }
 
 .hero-overlay {
@@ -616,20 +629,30 @@ header {
     rgba(10, 13, 19, 0.94) 100%
   );
   z-index: 1;
+  transition: background var(--transition-normal);
+}
+
+/* Light Theme Styles for Hero Section:
+   Keep background image fully visible with cinematic stage lighting,
+   and ensure H1 and 2nd button have maximum contrast and visibility. */
+[data-bs-theme="light"] .hero-cinematic {
+  background-color: #06080b;
 }
 
 [data-bs-theme="light"] .hero-cinematic-bg {
-  opacity: 0.95;
-  filter: contrast(1.08) brightness(0.96);
+  opacity: 0.88 !important;
+  filter: contrast(1.08) brightness(0.96) !important;
+  mix-blend-mode: normal !important;
+  display: block !important;
 }
 
 [data-bs-theme="light"] .hero-overlay {
   background: linear-gradient(
     180deg,
-    rgba(251, 249, 245, 0.22) 0%,
-    rgba(251, 249, 245, 0.40) 45%,
-    rgba(251, 249, 245, 0.86) 100%
-  );
+    rgba(6, 8, 11, 0.45) 0%,
+    rgba(10, 13, 19, 0.65) 50%,
+    rgba(10, 13, 19, 0.94) 100%
+  ) !important;
 }
 
 .hero-content {
@@ -644,48 +667,99 @@ header {
   line-height: 1.08;
   letter-spacing: -0.03em;
   margin-bottom: 1.5rem;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.85);
 }
 
 [data-bs-theme="light"] .hero-title {
-  color: #0b111e;
-  text-shadow: 0 2px 16px rgba(255, 255, 255, 0.95), 0 0 6px rgba(255, 255, 255, 0.9);
+  color: #ffffff !important;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.9), 0 0 10px rgba(0, 0, 0, 0.7) !important;
 }
 
 .hero-title .text-gradient {
-  background: linear-gradient(135deg, #ffffff 40%, var(--accent-gold-soft) 100%);
+  background: linear-gradient(135deg, #ffffff 30%, #f6e6cc 65%, var(--accent-gold) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 [data-bs-theme="light"] .hero-title .text-gradient {
-  background: none !important;
-  -webkit-background-clip: unset !important;
-  -webkit-text-fill-color: initial !important;
-  color: #8b0e37 !important;
-  font-weight: 800;
+  background: linear-gradient(135deg, #ffffff 30%, #f6e6cc 65%, var(--accent-gold) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
   display: inline-block;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9), 0 2px 14px rgba(255, 255, 255, 0.95);
-  filter: none !important;
-}
-
-[data-bs-theme="light"] .hero-lead {
-  color: #1e293b;
-  font-weight: 500;
-  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.9);
+  text-shadow: none !important;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.7)) !important;
 }
 
 .hero-lead {
   font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.92);
   max-width: 680px;
   line-height: 1.7;
   margin-bottom: 2.25rem;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+}
+
+[data-bs-theme="light"] .hero-lead {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-weight: 500;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8) !important;
 }
 
 .hero-content.text-center .hero-lead {
   margin-left: auto;
   margin-right: auto;
+}
+
+/* Hero 2nd Button (Explore Classes):
+   High contrast, frosted glass button with crisp white text & icon across both themes */
+.hero-cinematic .btn-vertex-outline,
+[data-bs-theme="light"] .hero-cinematic .btn-vertex-outline {
+  background: rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  color: #ffffff !important;
+  border: 2px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8) !important;
+}
+
+.hero-cinematic .btn-vertex-outline i,
+[data-bs-theme="light"] .hero-cinematic .btn-vertex-outline i {
+  color: #ffffff !important;
+  font-size: 1.05rem;
+}
+
+.hero-cinematic .btn-vertex-outline:hover,
+[data-bs-theme="light"] .hero-cinematic .btn-vertex-outline:hover {
+  background: #ffffff !important;
+  color: #0b111e !important;
+  border-color: #ffffff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55) !important;
+}
+
+.hero-cinematic .btn-vertex-outline:hover i,
+[data-bs-theme="light"] .hero-cinematic .btn-vertex-outline:hover i {
+  color: #0b111e !important;
+}
+
+/* Quick Stats Row in Hero */
+[data-bs-theme="light"] .hero-cinematic .border-top,
+[data-bs-theme="light"] .hero-cinematic .border-end {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+[data-bs-theme="light"] .hero-cinematic .text-gold {
+  color: #f6cd8b !important;
+  font-weight: 800;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+[data-bs-theme="light"] .hero-cinematic .text-muted {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 600;
 }
 
 /* Hero Badge Pill */
@@ -702,6 +776,12 @@ header {
   font-weight: 600;
   letter-spacing: 0.05em;
   margin-bottom: 1.5rem;
+}
+
+[data-bs-theme="light"] .hero-pill {
+  background: rgba(173, 23, 67, 0.08) !important;
+  border: 1px solid rgba(173, 23, 67, 0.22) !important;
+  color: #7c0e30 !important;
 }
 
 /* Home 2 Split Hero */
@@ -735,6 +815,22 @@ header {
   .navbar-vertex .navbar-nav {
     display: none !important;
   }
+
+  /* In all mobile and tab views (<= 1024px), keep RTL and Theme buttons inside menu drawer and NOT in header */
+  header .d-lg-none .btn-rtl-toggle,
+  header .d-lg-none .btn-theme-toggle,
+  .navbar-vertex .d-lg-none .btn-rtl-toggle,
+  .navbar-vertex .d-lg-none .btn-theme-toggle {
+    display: none !important;
+  }
+}
+
+/* Offcanvas Menu Drawer Mode / Language controls */
+.offcanvas-vertex .btn-rtl-toggle,
+.offcanvas-vertex .btn-theme-toggle {
+  width: 38px;
+  height: 38px;
+  display: inline-flex !important;
 }
 
 @media (min-width: 1025px) {

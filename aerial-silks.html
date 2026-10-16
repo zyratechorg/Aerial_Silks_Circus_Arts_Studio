@@ -44,10 +44,12 @@
           <div><span class="brand-title">VERTEX</span><span class="brand-subtitle">AERIAL ARTS</span></div>
         </a>
 
+                <!-- Mobile Controls (Hamburger only; RTL & Theme are inside the mobile menu drawer) -->
         <div class="d-flex align-items-center gap-2 d-lg-none">
-          <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
-          <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme"><i class="bi bi-sun"></i></button>
-          <button class="btn btn-vertex-outline btn-vertex-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#vertexMobileNav"><i class="bi bi-list fs-5"></i></button>
+          <button class="btn btn-vertex-outline btn-vertex-sm" type="button" data-bs-toggle="offcanvas"
+            data-bs-target="#vertexMobileNav" aria-controls="vertexMobileNav" aria-label="Open Navigation Menu">
+            <i class="bi bi-list fs-5"></i>
+          </button>
         </div>
 
         <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex">
@@ -114,7 +116,16 @@
           <a class="mobile-nav-link" href="dashboard.html">Dashboard</a>
         </div>
       </div>
-      <div class="pt-4 border-top border-secondary border-opacity-10">
+            <div class="pt-4 border-top border-secondary border-opacity-10 d-flex flex-column gap-3">
+        <div class="d-flex align-items-center justify-content-between px-1">
+          <span class="small text-muted-themed fw-semibold" style="letter-spacing: 0.05em; text-transform: uppercase; font-size: 0.75rem;">Mode &amp; Language</span>
+          <div class="d-flex align-items-center gap-2">
+            <button class="btn-rtl-toggle" type="button" aria-label="Toggle RTL" title="Toggle RTL">RTL</button>
+            <button class="btn-theme-toggle" type="button" aria-label="Toggle Theme">
+              <i class="bi bi-sun"></i>
+            </button>
+          </div>
+        </div>
         <a href="signup.html" class="btn-vertex btn-vertex-primary w-100 text-center">Sign Up</a>
       </div>
     </div>
